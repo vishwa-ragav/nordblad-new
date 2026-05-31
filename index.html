@@ -1,0 +1,4533 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordblad - Böcker för alla åldrar</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F5EBD8;
+      color: #1F3D4D;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top navigation */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(31, 61, 77, 0.12);
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 38px; height: 38px; }
+    .logo-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #1F3D4D;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #6B7F75;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: #6B7F75;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #D89028; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(31, 61, 77, 0.06);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .lang-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #6B7F75;
+      transition: all 0.2s;
+    }
+    .lang-option.active { background: #1F3D4D; color: #F5EBD8; }
+
+    .flag { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+    .flag-se { background: linear-gradient(to bottom, #006AA7 40%, #FECC00 40% 60%, #006AA7 60%); }
+    .flag-gb {
+      background:
+        linear-gradient(to bottom right, transparent 45%, #fff 45% 55%, transparent 55%),
+        linear-gradient(to bottom left, transparent 45%, #fff 45% 55%, transparent 55%),
+        linear-gradient(to bottom, transparent 40%, #fff 40% 60%, transparent 60%),
+        linear-gradient(to right, transparent 40%, #fff 40% 60%, transparent 60%),
+        #C8102E;
+    }
+
+    .cart-icon { cursor: pointer; font-size: 20px; color: #1F3D4D; }
+
+    /* Hero */
+    .hero { padding: 40px 0 24px; text-align: center; }
+    .hero-logo { width: 80px; height: auto; margin: 0 auto 14px; display: block; }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1F3D4D;
+    }
+    .hero .tagline {
+      color: #6B7F75;
+      font-size: 14px;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+
+    .search-bar {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+      box-shadow: 0 2px 12px rgba(31, 61, 77, 0.08);
+      border: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      padding: 10px 0;
+      color: #1F3D4D;
+      background: transparent;
+    }
+    .search-bar input::placeholder { color: #8A9A92; }
+
+    .search-btn {
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .search-btn:hover { background: #D89028; color: #fff; }
+
+    /* Age group tabs */
+    .age-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 0 16px;
+      flex-wrap: wrap;
+    }
+    .age-tab {
+      padding: 10px 22px;
+      background: transparent;
+      border: 1px solid rgba(31, 61, 77, 0.2);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #1F3D4D;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .age-tab:hover { background: rgba(216, 144, 40, 0.1); border-color: #D89028; }
+    .age-tab.active {
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border-color: #1F3D4D;
+    }
+
+    /* Category pills */
+    .category-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 0 24px;
+      flex-wrap: wrap;
+    }
+    .cat-pill {
+      padding: 5px 14px;
+      background: #FAF4E5;
+      border: 1px solid rgba(31, 61, 77, 0.1);
+      border-radius: 999px;
+      font-size: 12px;
+      color: #6B7F75;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .cat-pill:hover { background: #F4DDB1; color: #1F3D4D; }
+    .cat-pill.active {
+      background: #D89028;
+      color: #fff;
+      border-color: #D89028;
+    }
+
+    /* Results header */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+    }
+    .results-count {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: #1F3D4D;
+    }
+    .results-count span { color: #D89028; font-weight: 600; }
+
+    /* Book grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      padding-bottom: 40px;
+    }
+    .book-card {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .book-card:hover { transform: translateY(-4px); }
+
+    /* Top-10 ribbon on a book cover */
+    .top10-ribbon {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #D89028 0%, #B57321 100%);
+      color: #F5EBD8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 8px 4px 6px;
+      border-radius: 4px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .top10-ribbon .top10-ribbon-rank {
+      font-size: 13px;
+      font-family: Georgia, serif;
+      font-weight: 700;
+    }
+    .top10-ribbon .top10-ribbon-label {
+      font-size: 9px;
+      opacity: 0.95;
+      line-height: 1;
+    }
+
+    /* Smaller pill for the modal */
+    .top10-modal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #D89028 0%, #B57321 100%);
+      color: #F5EBD8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(216, 144, 40, 0.25);
+    }
+
+    .book-cover {
+      aspect-ratio: 2/3;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      position: relative;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.25;
+      box-shadow: 0 6px 14px rgba(31, 61, 77, 0.15);
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.3s;
+    }
+    .cover-fallback {
+      position: absolute;
+      inset: 6px;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      opacity: 0.95;
+    }
+    .cover-ornament-top, .cover-ornament-bottom {
+      font-size: 10px;
+      letter-spacing: 4px;
+      opacity: 0.7;
+      line-height: 1;
+    }
+    .cover-middle { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .cover-title { font-size: 11px; font-weight: 600; line-height: 1.25; margin-bottom: 6px; }
+    .cover-line { width: 18px; height: 1px; background: currentColor; opacity: 0.5; margin: 4px auto; }
+    .cover-author { font-size: 9px; font-weight: 400; font-style: italic; opacity: 0.8; line-height: 1.2; letter-spacing: 0.5px; }
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+    .book-cover.has-cover {
+      padding: 0;
+      color: transparent !important;
+    }
+    .book-cover.has-cover::after { display: none; }
+    .book-cover.loading {
+      animation: shimmer 1.5s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+    .book-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 8px;
+      color: #1F3D4D;
+      line-height: 1.3;
+    }
+    .book-author {
+      font-size: 11px;
+      color: #6B7F75;
+      margin-top: 2px;
+      font-style: italic;
+    }
+    .book-price {
+      font-size: 12px;
+      color: #D89028;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #6B7F75;
+    }
+    .empty-state h3 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      color: #1F3D4D;
+      margin-bottom: 8px;
+    }
+
+    /* ===== MODAL LANGUAGE PICKER ===== */
+    .modal-lang-section {
+      margin: 18px 0 12px;
+    }
+    .modal-lang-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #6B7F75;
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+    }
+    .modal-lang-picker {
+      display: flex;
+      gap: 10px;
+    }
+    .lang-option-card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #fff;
+      border: 2px solid rgba(31, 61, 77, 0.15);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .lang-option-card:hover {
+      border-color: rgba(31, 61, 77, 0.35);
+      background: #FAF4E5;
+    }
+    .lang-option-card.selected {
+      border-color: #1F3D4D;
+      background: #1F3D4D;
+      color: #F5EBD8;
+      box-shadow: 0 6px 16px rgba(31, 61, 77, 0.18);
+    }
+    .lang-option-card.selected .lang-card-sub { color: rgba(245, 235, 216, 0.7); }
+    .lang-option-card .flag {
+      width: 22px;
+      height: 14px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .lang-card-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+    .lang-card-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: inherit;
+    }
+    .lang-card-sub {
+      font-size: 10px;
+      color: #6B7F75;
+      margin-top: 2px;
+    }
+
+    /* Language badge for cart / checkout / orders */
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(31, 61, 77, 0.08);
+      color: #1F3D4D;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .lang-badge .flag { width: 14px; height: 9px; border-radius: 1.5px; }
+    .lang-badge.lang-sv { background: rgba(0, 106, 167, 0.12); color: #1F3D4D; }
+    .lang-badge.lang-en { background: rgba(200, 16, 46, 0.10); color: #1F3D4D; }
+
+    /* Account button + menu in navbar */
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid rgba(31, 61, 77, 0.2);
+      color: #1F3D4D;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .account-btn:hover { background: #1F3D4D; color: #F5EBD8; border-color: #1F3D4D; }
+    .account-btn .account-icon { font-size: 14px; }
+    .account-btn .account-name { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .account-menu-wrap { position: relative; }
+    .account-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 180px;
+      background: #FAF4E5;
+      border: 1px solid rgba(31, 61, 77, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(31, 61, 77, 0.18);
+      padding: 6px;
+      display: none;
+      z-index: 90;
+    }
+    .account-menu.open { display: block; }
+    .account-menu button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #1F3D4D;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .account-menu button:hover { background: rgba(31, 61, 77, 0.08); }
+    .account-menu .menu-divider { height: 1px; background: rgba(31, 61, 77, 0.1); margin: 4px 6px; }
+    .account-menu .menu-greeting { padding: 9px 12px 4px; font-size: 11px; color: #6B7F75; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Account modal (sign in / sign up) */
+    .auth-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 61, 77, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+    .auth-backdrop.open { display: flex; }
+    .auth-modal {
+      background: #FAF4E5;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 28px 32px 32px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(31, 61, 77, 0.35);
+    }
+    .auth-modal .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(31, 61, 77, 0.08);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      color: #1F3D4D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-modal .modal-close:hover { background: rgba(31, 61, 77, 0.18); }
+
+    .auth-header { text-align: center; margin-bottom: 18px; }
+    .auth-header .auth-logo-mark { width: 44px; height: 44px; margin: 0 auto 8px; display: block; }
+    .auth-header h2 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      color: #1F3D4D;
+      margin-bottom: 4px;
+    }
+    .auth-header p { font-size: 13px; color: #6B7F75; }
+
+    .auth-tabs {
+      display: flex;
+      background: rgba(31, 61, 77, 0.06);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6B7F75;
+      transition: all 0.2s;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .auth-tab.active { background: #1F3D4D; color: #F5EBD8; }
+
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
+    .auth-field { margin-bottom: 12px; }
+    .auth-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #1F3D4D;
+      margin-bottom: 4px;
+    }
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(31, 61, 77, 0.2);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: #1F3D4D;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+    .auth-field input:focus { outline: none; border-color: #D89028; }
+    .auth-field input.error { border-color: #C13C2B; }
+    .auth-row { display: flex; gap: 10px; }
+    .auth-row .auth-field { flex: 1; }
+    .auth-submit {
+      width: 100%;
+      padding: 12px;
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .auth-submit:hover { background: #D89028; color: #fff; }
+    .auth-error { color: #C13C2B; font-size: 12px; margin-top: 8px; min-height: 16px; text-align: center; }
+    .auth-helper { font-size: 11px; color: #6B7F75; margin-top: 4px; font-style: italic; }
+    .auth-disclaimer { font-size: 11px; color: #6B7F75; margin-top: 14px; text-align: center; line-height: 1.4; }
+
+    /* ===== COOKIE / STORAGE CONSENT BANNER ===== */
+    .consent-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      background: #FAF4E5;
+      border: 1px solid rgba(31, 61, 77, 0.15);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 20px 50px rgba(31, 61, 77, 0.25);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(40px);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .consent-banner.show { display: flex; }
+    .consent-banner.visible { transform: translateY(0); opacity: 1; }
+
+    .consent-banner h3 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      color: #1F3D4D;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .consent-banner h3 .cookie-icon { font-size: 20px; }
+    .consent-banner p {
+      font-size: 13px;
+      color: #6B7F75;
+      line-height: 1.5;
+    }
+    .consent-banner p a {
+      color: #1F3D4D;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .consent-banner p a:hover { color: #D89028; }
+    .consent-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .consent-actions button {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .consent-actions button.primary {
+      background: #1F3D4D;
+      color: #F5EBD8;
+    }
+    .consent-actions button.primary:hover { background: #D89028; color: #fff; }
+    .consent-actions button.secondary {
+      background: transparent;
+      color: #1F3D4D;
+      border: 1px solid rgba(31, 61, 77, 0.25);
+    }
+    .consent-actions button.secondary:hover { background: rgba(31, 61, 77, 0.06); }
+
+    /* ===== PRIVACY POLICY VIEW ===== */
+    body.view-privacy .hero,
+    body.view-privacy .age-tabs,
+    body.view-privacy .category-row,
+    body.view-privacy .results-header,
+    body.view-privacy .book-grid { display: none; }
+    body:not(.view-privacy) .privacy-view { display: none; }
+
+    .privacy-view { padding: 30px 0 60px; max-width: 760px; margin: 0 auto; }
+    .privacy-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .privacy-top .back-btn {
+      background: transparent;
+      border: 1px solid rgba(31, 61, 77, 0.2);
+      color: #1F3D4D;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .privacy-top .back-btn:hover { background: rgba(31, 61, 77, 0.08); }
+    .privacy-top h1 {
+      font-family: Georgia, serif;
+      font-size: 32px;
+      color: #1F3D4D;
+      flex: 1;
+    }
+
+    .privacy-meta {
+      font-size: 12px;
+      color: #6B7F75;
+      font-style: italic;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(31, 61, 77, 0.1);
+    }
+
+    .privacy-content {
+      background: #FAF4E5;
+      border-radius: 14px;
+      padding: 28px 32px;
+      border: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .privacy-content h2 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      color: #1F3D4D;
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .privacy-content h2:first-child { margin-top: 0; }
+    .privacy-content h2 .section-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1F3D4D;
+      color: #F5EBD8;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      flex-shrink: 0;
+    }
+    .privacy-content p {
+      font-size: 14px;
+      color: #1F3D4D;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .privacy-content ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 10px 0;
+    }
+    .privacy-content li {
+      font-size: 14px;
+      color: #1F3D4D;
+      line-height: 1.6;
+      padding: 6px 0 6px 24px;
+      position: relative;
+    }
+    .privacy-content li::before {
+      content: '•';
+      color: #D89028;
+      position: absolute;
+      left: 8px;
+      font-weight: 700;
+    }
+    .privacy-content .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .privacy-content .data-table th,
+    .privacy-content .data-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(31, 61, 77, 0.08);
+      color: #1F3D4D;
+    }
+    .privacy-content .data-table th {
+      background: rgba(31, 61, 77, 0.05);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6B7F75;
+    }
+    .privacy-content .data-table code {
+      background: rgba(31, 61, 77, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #1F3D4D;
+    }
+    .privacy-callout {
+      background: rgba(74, 117, 96, 0.1);
+      border-left: 4px solid #4A7560;
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 13px;
+      color: #1F3D4D;
+      line-height: 1.55;
+    }
+    .privacy-callout strong { color: #4A7560; }
+
+    .privacy-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .privacy-actions button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(31, 61, 77, 0.25);
+      background: transparent;
+      color: #1F3D4D;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .privacy-actions button:hover { background: rgba(31, 61, 77, 0.06); }
+    .privacy-actions button.danger {
+      border-color: rgba(193, 60, 43, 0.4);
+      color: #C13C2B;
+    }
+    .privacy-actions button.danger:hover { background: rgba(193, 60, 43, 0.08); }
+
+    /* Footer links */
+    .footer-links {
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .footer-links a {
+      color: rgba(245, 235, 216, 0.8);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #D89028; text-decoration: underline; }
+    .footer-links .sep { color: rgba(245, 235, 216, 0.4); margin: 0 8px; }
+
+    /* Top 10 view */
+    body.view-top10 .hero,
+    body.view-top10 .age-tabs,
+    body.view-top10 .category-row,
+    body.view-top10 .results-header,
+    body.view-top10 .book-grid { display: none; }
+    body:not(.view-top10) .top10-view { display: none; }
+
+    .top10-view { padding: 30px 0 60px; }
+    .top10-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 30px 20px;
+      background: linear-gradient(135deg, #1F3D4D 0%, #2D5363 100%);
+      color: #F5EBD8;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .top10-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -10%;
+      width: 120%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(216, 144, 40, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .top10-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #D89028;
+      margin-bottom: 8px;
+      font-weight: 600;
+      position: relative;
+    }
+    .top10-header h1 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .top10-header p {
+      font-size: 14px;
+      color: rgba(245, 235, 216, 0.75);
+      font-style: italic;
+      position: relative;
+    }
+
+    .top10-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .top10-item {
+      display: grid;
+      grid-template-columns: 80px 90px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 16px 22px;
+      background: #FAF4E5;
+      border: 1px solid rgba(31, 61, 77, 0.08);
+      border-radius: 14px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .top10-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 61, 77, 0.12);
+      border-color: rgba(216, 144, 40, 0.4);
+    }
+    .top10-item.podium-1 { background: linear-gradient(135deg, #FAF4E5 0%, #F5E4BC 100%); border-color: #D89028; }
+    .top10-item.podium-2 { background: linear-gradient(135deg, #FAF4E5 0%, #EDE3D0 100%); border-color: rgba(193, 162, 110, 0.5); }
+    .top10-item.podium-3 { background: linear-gradient(135deg, #FAF4E5 0%, #ECDDC4 100%); border-color: rgba(155, 108, 58, 0.4); }
+
+    .top10-rank {
+      font-family: Georgia, serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: rgba(31, 61, 77, 0.18);
+      text-align: center;
+      line-height: 1;
+      user-select: none;
+    }
+    .top10-item.podium-1 .top10-rank { color: #D89028; }
+    .top10-item.podium-2 .top10-rank { color: #9B8358; }
+    .top10-item.podium-3 .top10-rank { color: #8C5A2A; }
+
+    .top10-cover {
+      width: 90px;
+      height: 130px;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(31, 61, 77, 0.25);
+      background-size: cover;
+      background-position: center;
+      background-color: #1F3D4D;
+      position: relative;
+      overflow: hidden;
+    }
+    .top10-cover .cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 6px;
+      box-sizing: border-box;
+      color: #F5EBD8;
+      font-size: 9px;
+      text-align: center;
+      font-family: Georgia, serif;
+    }
+    .top10-cover .cover-fallback .cover-title {
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .top10-cover .cover-fallback .cover-author {
+      font-size: 8px;
+      font-style: italic;
+      opacity: 0.85;
+    }
+    .top10-cover .cover-fallback .cover-line {
+      width: 30px;
+      height: 1px;
+      background: currentColor;
+      margin: 4px auto;
+      opacity: 0.6;
+    }
+
+    .top10-info { min-width: 0; }
+    .top10-title {
+      font-family: Georgia, serif;
+      font-size: 18px;
+      color: #1F3D4D;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .top10-author {
+      font-size: 13px;
+      color: #6B7F75;
+      margin-bottom: 6px;
+    }
+    .top10-year {
+      display: inline-block;
+      font-size: 11px;
+      color: #6B7F75;
+      background: rgba(31, 61, 77, 0.06);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .top10-stat {
+      text-align: right;
+      min-width: 120px;
+    }
+    .top10-stat-num {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1F3D4D;
+      line-height: 1;
+    }
+    .top10-stat-label {
+      font-size: 11px;
+      color: #6B7F75;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .top10-footnote {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: rgba(31, 61, 77, 0.04);
+      border-radius: 10px;
+      font-size: 12px;
+      color: #6B7F75;
+      text-align: center;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .top10-item {
+        grid-template-columns: 50px 70px 1fr;
+        gap: 12px;
+        padding: 12px 14px;
+      }
+      .top10-rank { font-size: 40px; }
+      .top10-cover { width: 70px; height: 100px; }
+      .top10-stat {
+        grid-column: 1 / -1;
+        text-align: left;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        border-top: 1px solid rgba(31, 61, 77, 0.08);
+        padding-top: 10px;
+        margin-top: 4px;
+      }
+      .top10-stat-num { font-size: 18px; }
+      .top10-stat-label { margin-top: 0; }
+      .top10-header h1 { font-size: 26px; }
+    }
+
+    /* Account view (My account page) */
+    body.view-account .hero,
+    body.view-account .age-tabs,
+    body.view-account .category-row,
+    body.view-account .results-header,
+    body.view-account .book-grid { display: none; }
+    body:not(.view-account) .account-view { display: none; }
+
+    .account-view { padding: 30px 0 60px; }
+    .account-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .account-top .back-btn {
+      background: transparent;
+      border: 1px solid rgba(31, 61, 77, 0.2);
+      color: #1F3D4D;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .account-top .back-btn:hover { background: rgba(31, 61, 77, 0.08); }
+    .account-top h1 {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: #1F3D4D;
+      flex: 1;
+    }
+
+    .account-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 800px) {
+      .account-layout { grid-template-columns: 1fr; }
+    }
+
+    .account-card {
+      background: #FAF4E5;
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .account-card h2 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      color: #1F3D4D;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .account-card h2 .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #1F3D4D;
+      color: #F5EBD8;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    .profile-field { margin-bottom: 12px; }
+    .profile-field label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6B7F75;
+      margin-bottom: 4px;
+    }
+    .profile-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid rgba(31, 61, 77, 0.18);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #1F3D4D;
+      background: #fff;
+      box-sizing: border-box;
+    }
+    .profile-field input:focus { outline: none; border-color: #D89028; }
+    .profile-row { display: flex; gap: 10px; }
+    .profile-row .profile-field { flex: 1; }
+    .profile-save {
+      width: 100%;
+      padding: 10px;
+      background: #4A7560;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .profile-save:hover { background: #1F3D4D; }
+    .profile-save.saved { background: #4A7560; }
+
+    .orders-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6B7F75;
+      font-style: italic;
+      font-size: 14px;
+    }
+    .order-card {
+      border: 1px solid rgba(31, 61, 77, 0.1);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .order-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .order-card-num {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      color: #1F3D4D;
+      font-weight: 600;
+    }
+    .order-card-date { font-size: 12px; color: #6B7F75; }
+    .order-card-status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #B5C9BA;
+      color: #1F3D4D;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .order-card-items {
+      font-size: 13px;
+      color: #1F3D4D;
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+    .order-card-items .order-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+    .order-card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(31, 61, 77, 0.08);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .order-card-total { font-weight: 600; color: #1F3D4D; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 61, 77, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #F5EBD8;
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(31, 61, 77, 0.08);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      color: #1F3D4D;
+    }
+    .modal-close:hover { background: rgba(31, 61, 77, 0.18); }
+    .modal-body { display: flex; gap: 24px; }
+    .modal-cover {
+      width: 180px;
+      flex-shrink: 0;
+      aspect-ratio: 2/3;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 10px 24px rgba(31, 61, 77, 0.25);
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+    .modal-cover.has-cover {
+      padding: 0;
+      color: transparent !important;
+    }
+    .modal-info h2 {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      color: #1F3D4D;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .modal-author {
+      font-style: italic;
+      color: #6B7F75;
+      margin-bottom: 12px;
+    }
+    .modal-meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .modal-tag {
+      background: #FAF4E5;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: #6B7F75;
+    }
+    .modal-price {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      color: #D89028;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .modal-desc {
+      font-size: 14px;
+      color: #1F3D4D;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .add-cart-btn {
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .add-cart-btn:hover { background: #D89028; color: #fff; }
+
+    /* Cart icon with badge */
+    .cart-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .cart-badge {
+      background: #D89028;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      line-height: 1;
+    }
+    .cart-badge.show { display: flex; }
+    .cart-badge.pulse { animation: pulse 0.4s ease; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+    /* Cart side panel */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 61, 77, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 199;
+    }
+    .cart-backdrop.open { opacity: 1; pointer-events: all; }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: 100%;
+      max-width: 420px;
+      background: #F5EBD8;
+      box-shadow: -4px 0 24px rgba(31, 61, 77, 0.2);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-panel.open { transform: translateX(0); }
+
+    .cart-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(31, 61, 77, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header h2 {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1F3D4D;
+      font-weight: 500;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 24px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .cart-item-cover {
+      width: 60px;
+      aspect-ratio: 2/3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 3px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(31, 61, 77, 0.15);
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1F3D4D;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .cart-item-author {
+      font-size: 11px;
+      color: #6B7F75;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .cart-item-price {
+      font-size: 13px;
+      color: #D89028;
+      font-weight: 600;
+    }
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(31, 61, 77, 0.08);
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #1F3D4D;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+    .qty-btn:hover { background: rgba(31, 61, 77, 0.16); }
+    .qty-display {
+      font-size: 13px;
+      font-weight: 500;
+      min-width: 18px;
+      text-align: center;
+      color: #1F3D4D;
+    }
+    .cart-remove {
+      background: none;
+      border: none;
+      color: #6B7F75;
+      cursor: pointer;
+      font-size: 11px;
+      margin-left: auto;
+      font-family: inherit;
+      text-decoration: underline;
+    }
+    .cart-remove:hover { color: #8B3A3A; }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6B7F75;
+    }
+    .cart-empty-icon {
+      font-size: 48px;
+      margin-bottom: 14px;
+      opacity: 0.5;
+    }
+    .cart-empty h3 {
+      font-family: Georgia, serif;
+      color: #1F3D4D;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .cart-footer {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(31, 61, 77, 0.12);
+      background: #FAF4E5;
+    }
+    .cart-summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #1F3D4D;
+    }
+    .cart-summary-row .free {
+      color: #4A7560;
+      font-weight: 600;
+    }
+    .cart-summary-row.total {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      border-top: 1px solid rgba(31, 61, 77, 0.18);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+    .free-shipping-hint {
+      background: #E8F0E5;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #4A7560;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 14px;
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 14px;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .checkout-btn:hover { background: #D89028; color: #fff; }
+    .checkout-btn:disabled {
+      background: rgba(31, 61, 77, 0.2);
+      cursor: not-allowed;
+    }
+
+    /* Checkout view */
+    body.view-checkout .hero,
+    body.view-checkout .age-tabs,
+    body.view-checkout .category-row,
+    body.view-checkout .results-header,
+    body.view-checkout .book-grid,
+    body.view-confirmation .hero,
+    body.view-confirmation .age-tabs,
+    body.view-confirmation .category-row,
+    body.view-confirmation .results-header,
+    body.view-confirmation .book-grid {
+      display: none;
+    }
+    body:not(.view-checkout) .checkout-view { display: none; }
+    body:not(.view-confirmation) .confirmation-view { display: none; }
+
+    .checkout-view { padding: 32px 0 60px; }
+
+    .checkout-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .back-btn {
+      background: transparent;
+      border: 1px solid rgba(31, 61, 77, 0.2);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      color: #1F3D4D;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .back-btn:hover { border-color: #D89028; color: #D89028; }
+    .checkout-title {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #1F3D4D;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .checkout-section {
+      background: #FAF4E5;
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .checkout-section h2 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: #1F3D4D;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      background: #1F3D4D;
+      color: #F5EBD8;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      color: #6B7F75;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(31, 61, 77, 0.15);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: #1F3D4D;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #D89028;
+    }
+    .form-input.error { border-color: #8B3A3A; background: #FBF0F0; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(31, 61, 77, 0.15);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .payment-option:hover { border-color: #D89028; }
+    .payment-option.selected {
+      border-color: #D89028;
+      border-width: 2px;
+      padding: 13px 15px;
+      background: #FAEEDA;
+    }
+    .payment-option input[type=radio] {
+      width: 18px;
+      height: 18px;
+      accent-color: #D89028;
+    }
+    .payment-info { flex: 1; }
+    .payment-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1F3D4D;
+    }
+    .payment-desc {
+      font-size: 12px;
+      color: #6B7F75;
+      margin-top: 2px;
+    }
+    .payment-logo {
+      width: 42px;
+      height: 26px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .logo-klarna { background: #FFB3C7; color: #17120F; }
+    .logo-swish { background: #EF6D2E; color: #fff; }
+    .logo-card { background: #1F3D4D; color: #fff; font-size: 16px; }
+
+    /* Order summary card */
+    .checkout-summary {
+      background: #FAF4E5;
+      border-radius: 12px;
+      padding: 22px 24px;
+      border: 1px solid rgba(31, 61, 77, 0.08);
+      position: sticky;
+      top: 20px;
+    }
+    .checkout-summary h2 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: #1F3D4D;
+      margin-bottom: 14px;
+    }
+    .summary-item {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .summary-cover {
+      width: 36px;
+      aspect-ratio: 2/3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .summary-info { flex: 1; min-width: 0; }
+    .summary-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: #1F3D4D;
+      line-height: 1.3;
+    }
+    .summary-qty {
+      font-size: 11px;
+      color: #6B7F75;
+      margin-top: 2px;
+    }
+    .summary-price {
+      font-size: 12px;
+      color: #1F3D4D;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .place-order-btn {
+      width: 100%;
+      padding: 15px;
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border: none;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .place-order-btn:hover { background: #D89028; color: #fff; }
+    .place-order-btn:disabled {
+      background: rgba(31, 61, 77, 0.2);
+      cursor: not-allowed;
+    }
+    .terms-text {
+      font-size: 11px;
+      color: #6B7F75;
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* Confirmation view */
+    .confirmation-view {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .confirmation-card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #FAF4E5;
+      border-radius: 16px;
+      padding: 44px 32px;
+      border: 1px solid rgba(31, 61, 77, 0.1);
+    }
+    .check-circle {
+      width: 64px;
+      height: 64px;
+      background: #4A7560;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+      animation: pop 0.5s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .confirmation-card h1 {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: #1F3D4D;
+      margin-bottom: 8px;
+    }
+    .confirmation-card .order-num {
+      font-size: 14px;
+      color: #6B7F75;
+      margin-bottom: 24px;
+    }
+    .confirmation-card .order-num strong {
+      color: #D89028;
+      font-family: -apple-system, monospace;
+    }
+    .confirmation-details {
+      text-align: left;
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 18px 0 24px;
+      border: 1px solid rgba(31, 61, 77, 0.08);
+    }
+    .confirmation-details p {
+      font-size: 13px;
+      color: #1F3D4D;
+      margin-bottom: 8px;
+    }
+    .confirmation-details p:last-child { margin-bottom: 0; }
+    .confirmation-details strong { color: #1F3D4D; }
+    .continue-btn {
+      background: #1F3D4D;
+      color: #F5EBD8;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .continue-btn:hover { background: #D89028; color: #fff; }
+
+    @media (max-width: 760px) {
+      .checkout-layout { grid-template-columns: 1fr; }
+      .checkout-summary { position: static; }
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1F3D4D;
+      color: #F5EBD8;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(31, 61, 77, 0.3);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 300;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid rgba(31, 61, 77, 0.12);
+      padding: 24px 0;
+      text-align: center;
+      color: #6B7F75;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) { .book-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 700px) {
+      .book-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero h1 { font-size: 24px; }
+      .modal-body { flex-direction: column; align-items: center; }
+      .modal-cover { width: 140px; }
+    }
+    @media (max-width: 480px) {
+      .book-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <nav class="navbar">
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 15 50 A 25 25 0 0 1 65 50 Z" fill="#C8D5C5"/>
+          <path d="M 10 55 L 40 50 L 70 55 L 70 62 L 40 58 L 10 62 Z" fill="#F5EBD8" stroke="#1F3D4D" stroke-width="1.5"/>
+          <line x1="40" y1="50" x2="40" y2="58" stroke="#1F3D4D" stroke-width="1.5"/>
+          <path d="M 40 12 L 30 20 L 28 30 L 30 40 L 35 48 L 40 50 Z" fill="#4A7560"/>
+          <path d="M 40 12 L 50 20 L 52 30 L 50 40 L 45 48 L 40 50 Z" fill="#D89028"/>
+          <line x1="40" y1="12" x2="40" y2="50" stroke="#1F3D4D" stroke-width="1"/>
+        </svg>
+        <span class="logo-text">Nordblad</span>
+      </div>
+      <div class="nav-links">
+        <a id="navBrowse" data-i18n="nav.browse">Bläddra</a>
+        <a id="navTop10" data-i18n="nav.top10">Topp 10</a>
+        <div class="account-menu-wrap" id="accountMenuWrap">
+          <button class="account-btn" id="accountBtn">
+            <span class="account-icon">&#128100;</span>
+            <span class="account-name" id="accountBtnLabel" data-i18n="nav.signin">Logga in</span>
+          </button>
+          <div class="account-menu" id="accountMenu"></div>
+        </div>
+        <div class="lang-toggle">
+          <span class="lang-option active" data-lang="sv"><span class="flag flag-se"></span>SV</span>
+          <span class="lang-option" data-lang="en"><span class="flag flag-gb"></span>EN</span>
+        </div>
+        <span class="cart-wrap" id="cartWrap">
+          <span class="cart-icon">&#128722;</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1 data-i18n="hero.title">Hitta ditt nästa äventyr</h1>
+      <p class="tagline" data-i18n="hero.subtitle">Böcker för alla åldrar, levererade hem till dig.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" data-i18n-placeholder="search.placeholder" placeholder="Sök efter en bok eller författare..." />
+        <button class="search-btn" id="searchBtn" data-i18n="search.button">Sök</button>
+      </div>
+    </section>
+
+    <div class="age-tabs" id="ageTabs">
+      <button class="age-tab active" data-age="t" data-i18n="age.teens">Tonåringar</button>
+      <button class="age-tab" data-age="a" data-i18n="age.adults">Vuxna</button>
+      <button class="age-tab" data-age="s" data-i18n="age.seniors">Seniorer</button>
+    </div>
+
+    <div class="category-row" id="categoryRow"></div>
+
+    <div class="results-header">
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+
+    <div class="book-grid" id="bookGrid"></div>
+
+    <!-- Checkout view -->
+    <div class="checkout-view">
+      <div class="checkout-top">
+        <button class="back-btn" id="backFromCheckout" data-i18n="checkout.back">← Tillbaka till butiken</button>
+        <h1 class="checkout-title" data-i18n="checkout.title">Kassa</h1>
+      </div>
+
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="checkout-section">
+            <h2><span class="step-num">1</span> <span data-i18n="checkout.contact">Kontaktuppgifter</span></h2>
+            <div class="form-field">
+              <label data-i18n="checkout.email">E-post</label>
+              <input class="form-input" type="email" name="email" required />
+            </div>
+            <div class="form-field">
+              <label data-i18n="checkout.phone">Telefon (valfritt)</label>
+              <input class="form-input" type="tel" name="phone" />
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h2><span class="step-num">2</span> <span data-i18n="checkout.shipping">Leveransadress</span></h2>
+            <div class="form-field">
+              <label data-i18n="checkout.name">För- och efternamn</label>
+              <input class="form-input" type="text" name="name" required />
+            </div>
+            <div class="form-field">
+              <label data-i18n="checkout.street">Gata och nummer</label>
+              <input class="form-input" type="text" name="street" required />
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label data-i18n="checkout.postal">Postnummer</label>
+                <input class="form-input" type="text" name="postal" required placeholder="123 45" />
+              </div>
+              <div class="form-field">
+                <label data-i18n="checkout.city">Stad</label>
+                <input class="form-input" type="text" name="city" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h2><span class="step-num">3</span> <span data-i18n="checkout.payment">Betalmetod</span></h2>
+            <div class="payment-options">
+              <label class="payment-option selected">
+                <input type="radio" name="payment" value="klarna" checked />
+                <div class="payment-info">
+                  <div class="payment-name">Klarna</div>
+                  <div class="payment-desc" data-i18n="checkout.klarnaDesc">Faktura — betala om 30 dagar</div>
+                </div>
+                <div class="payment-logo logo-klarna">K</div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="swish" />
+                <div class="payment-info">
+                  <div class="payment-name">Swish</div>
+                  <div class="payment-desc" data-i18n="checkout.swishDesc">Betala med din mobil</div>
+                </div>
+                <div class="payment-logo logo-swish">S</div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card" />
+                <div class="payment-info">
+                  <div class="payment-name" data-i18n="checkout.card">Kort</div>
+                  <div class="payment-desc" data-i18n="checkout.cardDesc">Visa, Mastercard, Amex</div>
+                </div>
+                <div class="payment-logo logo-card">&#9883;</div>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <aside class="checkout-summary">
+          <h2 data-i18n="checkout.order">Din beställning</h2>
+          <div id="orderItems"></div>
+          <div id="orderTotals"></div>
+          <button class="place-order-btn" id="placeOrderBtn" data-i18n="checkout.placeOrder">Slutför köp</button>
+          <p class="terms-text" data-i18n="checkout.terms">Genom att slutföra köpet godkänner du våra villkor och integritetspolicy.</p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Confirmation view -->
+    <div class="confirmation-view">
+      <div class="confirmation-card">
+        <div class="check-circle">&#10003;</div>
+        <h1 data-i18n="conf.title">Tack för din beställning!</h1>
+        <div class="order-num" data-i18n-html="conf.orderNum">Ordernummer: <strong id="confOrderNum">—</strong></div>
+        <div class="confirmation-details">
+          <p><strong data-i18n="conf.shipTo">Skickas till:</strong> <span id="confShip">—</span></p>
+          <p><strong data-i18n="conf.delivery">Beräknad leverans:</strong> <span id="confDelivery">—</span></p>
+          <p><strong data-i18n="conf.payment">Betalning:</strong> <span id="confPayment">—</span></p>
+          <p><strong data-i18n="conf.total">Totalt:</strong> <span id="confTotal">—</span></p>
+        </div>
+        <p style="font-size: 13px; color: #6B7F75; margin-bottom: 20px;" data-i18n="conf.emailNote">En orderbekräftelse har skickats till din e-post.</p>
+        <button class="continue-btn" id="continueBtn" data-i18n="conf.continue">Fortsätt handla</button>
+      </div>
+    </div>
+
+    <!-- Top 10 view -->
+    <div class="top10-view">
+      <div class="account-top" style="margin-bottom: 18px;">
+        <button class="back-btn" id="backFromTop10" data-i18n="account.back">← Tillbaka till butiken</button>
+      </div>
+      <div class="top10-header">
+        <div class="top10-badge" data-i18n="top10.badge">Bibliotekets hall of fame</div>
+        <h1 data-i18n="top10.title">Topp 10 mest lästa böcker</h1>
+        <p data-i18n="top10.subtitle">Genom tiderna — uppskattade totala upplagor världen över</p>
+      </div>
+      <div class="top10-list" id="top10List"></div>
+      <div class="top10-footnote" data-i18n="top10.footnote">Siffrorna är uppskattningar från olika bokhistoriska källor. Religiösa texter (Bibeln, Koranen m.fl.) räknas inte med eftersom de ofta delas ut gratis och inte säljs.</div>
+    </div>
+
+    <!-- Privacy policy view -->
+    <div class="privacy-view">
+      <div class="privacy-top">
+        <button class="back-btn" id="backFromPrivacy" data-i18n="account.back">← Tillbaka till butiken</button>
+        <h1 data-i18n="privacy.title">Integritet &amp; cookies</h1>
+      </div>
+      <div class="privacy-meta" data-i18n="privacy.updated">Senast uppdaterad: maj 2026</div>
+
+      <div class="privacy-content" id="privacyContent">
+        <!-- Filled by JS based on current language -->
+      </div>
+
+      <div class="privacy-actions">
+        <button id="privacyShowBanner" data-i18n="privacy.showBanner">Visa samtyckesbannern igen</button>
+        <button class="danger" id="privacyClearData" data-i18n="privacy.clearData">Radera all min data från denna webbläsare</button>
+      </div>
+    </div>
+
+    <!-- My account view -->
+    <div class="account-view">
+      <div class="account-top">
+        <button class="back-btn" id="backFromAccount" data-i18n="account.back">← Tillbaka till butiken</button>
+        <h1 data-i18n="account.title">Mitt konto</h1>
+      </div>
+      <div class="account-layout">
+        <div class="account-card">
+          <h2><span class="step-num">&#128100;</span> <span data-i18n="account.profile">Profil</span></h2>
+          <form id="profileForm">
+            <div class="profile-field">
+              <label data-i18n="account.name">Namn</label>
+              <input type="text" name="name" />
+            </div>
+            <div class="profile-field">
+              <label data-i18n="account.email">E-post</label>
+              <input type="email" name="email" disabled />
+            </div>
+            <div class="profile-field">
+              <label data-i18n="account.street">Gata och nummer</label>
+              <input type="text" name="street" />
+            </div>
+            <div class="profile-row">
+              <div class="profile-field">
+                <label data-i18n="account.postal">Postnummer</label>
+                <input type="text" name="postal" />
+              </div>
+              <div class="profile-field">
+                <label data-i18n="account.city">Stad</label>
+                <input type="text" name="city" />
+              </div>
+            </div>
+            <div class="profile-field">
+              <label data-i18n="account.phone">Telefon</label>
+              <input type="tel" name="phone" />
+            </div>
+            <button type="submit" class="profile-save" id="profileSaveBtn" data-i18n="account.save">Spara ändringar</button>
+          </form>
+        </div>
+        <div class="account-card">
+          <h2><span class="step-num">&#128230;</span> <span data-i18n="account.orders">Mina beställningar</span></h2>
+          <div id="ordersList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <span data-i18n="footer.text">&copy; 2026 Nordblad &middot; B&ouml;cker f&ouml;r alla &aring;ldrar &middot; Sverige</span>
+      <div class="footer-links">
+        <a id="footerPrivacy" data-i18n="footer.privacy">Integritet &amp; cookies</a>
+        <span class="sep">·</span>
+        <a id="footerReconsent" data-i18n="footer.reconsent">Hantera samtycke</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== COOKIE / STORAGE CONSENT BANNER ===== -->
+  <div class="consent-banner" id="consentBanner" role="dialog" aria-labelledby="consentTitle">
+    <h3 id="consentTitle">
+      <span class="cookie-icon">&#127850;</span>
+      <span data-i18n="consent.title">Vi använder lagring i din webbläsare</span>
+    </h3>
+    <p data-i18n-html="consent.body">
+      Nordblad sparar din varukorg, ditt konto och språkval lokalt på din enhet — ingen data skickas till oss eller någon annan. Du kan ta bort dem när som helst.
+      <a id="consentLearnMore" data-i18n="consent.learnMore">Läs vår integritetspolicy.</a>
+    </p>
+    <div class="consent-actions">
+      <button class="primary" id="consentAccept" data-i18n="consent.accept">Jag förstår</button>
+      <button class="secondary" id="consentDecline" data-i18n="consent.decline">Endast nödvändigt</button>
+    </div>
+  </div>
+
+  <!-- Cart side panel -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2 data-i18n="cart.title">Din varukorg</h2>
+      <button class="modal-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-body">
+        <div class="modal-cover" id="modalCover"></div>
+        <div class="modal-info">
+          <h2 id="modalTitle"></h2>
+          <div class="modal-author" id="modalAuthor"></div>
+          <div class="modal-meta" id="modalMeta"></div>
+          <div class="modal-price" id="modalPrice"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="modal-lang-section">
+            <div class="modal-lang-label" data-i18n="modal.chooseLang">Vilket språk vill du beställa på?</div>
+            <div class="modal-lang-picker" id="modalLangPicker">
+              <button type="button" class="lang-option-card" data-lang="sv">
+                <span class="flag flag-se"></span>
+                <span class="lang-card-text">
+                  <span class="lang-card-name">Svenska</span>
+                  <span class="lang-card-sub" data-i18n="modal.svEdition">Svensk utgåva</span>
+                </span>
+              </button>
+              <button type="button" class="lang-option-card" data-lang="en">
+                <span class="flag flag-gb"></span>
+                <span class="lang-card-text">
+                  <span class="lang-card-name">English</span>
+                  <span class="lang-card-sub" data-i18n="modal.enEdition">English edition</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <button class="add-cart-btn" id="addCartBtn" data-i18n="modal.addCart">Lägg i varukorgen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth modal (sign up / sign in) -->
+  <div class="auth-backdrop" id="authBackdrop">
+    <div class="auth-modal">
+      <button class="modal-close" id="authClose">&times;</button>
+      <div class="auth-header">
+        <svg class="auth-logo-mark" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 15 50 A 25 25 0 0 1 65 50 Z" fill="#C8D5C5"/>
+          <path d="M 10 55 L 40 50 L 70 55 L 70 62 L 40 58 L 10 62 Z" fill="#F5EBD8" stroke="#1F3D4D" stroke-width="1.5"/>
+          <line x1="40" y1="50" x2="40" y2="58" stroke="#1F3D4D" stroke-width="1.5"/>
+          <path d="M 40 12 L 30 20 L 28 30 L 30 40 L 35 48 L 40 50 Z" fill="#4A7560"/>
+          <path d="M 40 12 L 50 20 L 52 30 L 50 40 L 45 48 L 40 50 Z" fill="#D89028"/>
+          <line x1="40" y1="12" x2="40" y2="50" stroke="#1F3D4D" stroke-width="1"/>
+        </svg>
+        <h2 data-i18n="auth.welcome">Välkommen till Nordblad</h2>
+        <p data-i18n="auth.subtitle">Spara din leveransadress och se dina beställningar</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="signin" data-i18n="auth.signinTab">Logga in</button>
+        <button class="auth-tab" data-auth-tab="signup" data-i18n="auth.signupTab">Skapa konto</button>
+      </div>
+
+      <form class="auth-form active" id="signinForm" novalidate>
+        <div class="auth-field">
+          <label data-i18n="auth.email">E-post</label>
+          <input type="email" name="email" autocomplete="email" />
+        </div>
+        <div class="auth-field">
+          <label data-i18n="auth.password">Lösenord</label>
+          <input type="password" name="password" autocomplete="current-password" />
+        </div>
+        <div class="auth-error" id="signinError"></div>
+        <button type="submit" class="auth-submit" data-i18n="auth.signinBtn">Logga in</button>
+      </form>
+
+      <form class="auth-form" id="signupForm" novalidate>
+        <div class="auth-field">
+          <label data-i18n="auth.name">För- och efternamn</label>
+          <input type="text" name="name" autocomplete="name" />
+        </div>
+        <div class="auth-field">
+          <label data-i18n="auth.email">E-post</label>
+          <input type="email" name="email" autocomplete="email" />
+        </div>
+        <div class="auth-field">
+          <label data-i18n="auth.password">Lösenord</label>
+          <input type="password" name="password" autocomplete="new-password" />
+          <div class="auth-helper" data-i18n="auth.passwordHelper">Minst 6 tecken</div>
+        </div>
+        <div class="auth-error" id="signupError"></div>
+        <button type="submit" class="auth-submit" data-i18n="auth.signupBtn">Skapa konto</button>
+      </form>
+
+      <p class="auth-disclaimer" data-i18n="auth.disclaimer">Demo: konton sparas endast i din webbläsare. Använd inte ett riktigt lösenord.</p>
+    </div>
+  </div>
+
+  <script>
+    // ===== CATEGORY COLOR MAP =====
+    // Each genre gets a cover color combo. Books inherit colors from their category.
+    const categoryStyle = {
+      fa: { bg: '#5A4B7C', tx: '#F5EBD8' }, // Fantasy - purple
+      sf: { bg: '#2D5160', tx: '#D89028' }, // Sci-Fi - teal/gold
+      my: { bg: '#3A3A3A', tx: '#D89028' }, // Mystery - dark
+      th: { bg: '#1F3D4D', tx: '#F5EBD8' }, // Thriller - navy
+      ro: { bg: '#C8869B', tx: '#1F3D4D' }, // Romance - dusty pink
+      cl: { bg: '#4D2A1E', tx: '#F0E0C0' }, // Classic - deep brown
+      hi: { bg: '#6B4F3A', tx: '#F5EBD8' }, // Historical - warm brown
+      me: { bg: '#B89968', tx: '#1F3D4D' }, // Memoir - gold-tan
+      ad: { bg: '#4A7560', tx: '#F5EBD8' }, // Adventure - forest
+      co: { bg: '#C66B2F', tx: '#F5EBD8' }, // Contemporary - burnt orange
+      dy: { bg: '#5C5C5C', tx: '#F5EBD8' }, // Dystopian - charcoal
+      ya: { bg: '#8B3A3A', tx: '#F0E0C0' }, // YA - burgundy
+      hr: { bg: '#1A1A1A', tx: '#8B3A3A' }, // Horror - black/red
+      cm: { bg: '#7A8B5C', tx: '#F5EBD8' }, // Cozy Mystery - moss
+      bi: { bg: '#3D5160', tx: '#D89028' }  // Biography - slate
+    };
+
+    // ===== CATEGORY LABELS =====
+    const categoryLabels = {
+      sv: { fa:'Fantasy', sf:'Sci-fi', my:'Mysterium', th:'Thriller', ro:'Romance', cl:'Klassiker', hi:'Historisk', me:'Memoar', ad:'Äventyr', co:'Samtida', dy:'Dystopi', ya:'YA', hr:'Skräck', cm:'Mysroman', bi:'Biografi' },
+      en: { fa:'Fantasy', sf:'Sci-fi', my:'Mystery', th:'Thriller', ro:'Romance', cl:'Classics', hi:'Historical', me:'Memoir', ad:'Adventure', co:'Contemporary', dy:'Dystopian', ya:'YA', hr:'Horror', cm:'Cozy mystery', bi:'Biography' }
+    };
+
+    // ===== BOOK CATALOG =====
+    // 50 real books per age group: Teens (t), Adults (a), Seniors (s)
+    // i=id, s=Swedish title, e=English title, a=author, g=age group, c=category, p=price in kr
+    const books = [
+      // ===== TEENS (50) =====
+      {i:1,s:'Harry Potter och de vises sten',e:"Harry Potter and the Sorcerer's Stone",a:'J.K. Rowling',g:'t',c:'fa',p:129},
+      {i:2,s:'Harry Potter och Hemligheternas kammare',e:'Harry Potter and the Chamber of Secrets',a:'J.K. Rowling',g:'t',c:'fa',p:129},
+      {i:3,s:'Harry Potter och fången från Azkaban',e:'Harry Potter and the Prisoner of Azkaban',a:'J.K. Rowling',g:'t',c:'fa',p:139},
+      {i:4,s:'Harry Potter och Den flammande bägaren',e:'Harry Potter and the Goblet of Fire',a:'J.K. Rowling',g:'t',c:'fa',p:159},
+      {i:5,s:'Harry Potter och Fenixorden',e:'Harry Potter and the Order of the Phoenix',a:'J.K. Rowling',g:'t',c:'fa',p:169},
+      {i:6,s:'Harry Potter och Halvblodsprinsen',e:'Harry Potter and the Half-Blood Prince',a:'J.K. Rowling',g:'t',c:'fa',p:159},
+      {i:7,s:'Harry Potter och Dödsrelikerna',e:'Harry Potter and the Deathly Hallows',a:'J.K. Rowling',g:'t',c:'fa',p:169},
+      {i:8,s:'Hungerspelen',e:'The Hunger Games',a:'Suzanne Collins',g:'t',c:'dy',p:119},
+      {i:9,s:'Hungerspelen: Lågorna har tänts',e:'Catching Fire',a:'Suzanne Collins',g:'t',c:'dy',p:119},
+      {i:10,s:'Hungerspelen: Revolt',e:'Mockingjay',a:'Suzanne Collins',g:'t',c:'dy',p:119},
+      {i:11,s:'Balladen om sångfåglar och ormar',e:'The Ballad of Songbirds and Snakes',a:'Suzanne Collins',g:'t',c:'dy',p:139},
+      {i:12,s:'Percy Jackson: Blixttjuven',e:'Percy Jackson: The Lightning Thief',a:'Rick Riordan',g:'t',c:'fa',p:119,isbn:'9780786838653'},
+      {i:13,s:'Percy Jackson: Monsterhavet',e:'Percy Jackson: The Sea of Monsters',a:'Rick Riordan',g:'t',c:'fa',p:119,isbn:'9780786856862'},
+      {i:14,s:'Percy Jackson: Titanens förbannelse',e:"Percy Jackson: The Titan's Curse",a:'Rick Riordan',g:'t',c:'fa',p:119,isbn:'9780786856640'},
+      {i:15,s:'Percy Jackson: Slaget om labyrinten',e:'Percy Jackson: The Battle of the Labyrinth',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423101468'},
+      {i:16,s:'Percy Jackson: Den sista olympen',e:'Percy Jackson: The Last Olympian',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423101505'},
+      {i:17,s:'Divergent',e:'Divergent',a:'Veronica Roth',g:'t',c:'dy',p:119},
+      {i:18,s:'Insurgent',e:'Insurgent',a:'Veronica Roth',g:'t',c:'dy',p:119},
+      {i:19,s:'Allegiant',e:'Allegiant',a:'Veronica Roth',g:'t',c:'dy',p:119},
+      {i:20,s:'Labyrinten',e:'The Maze Runner',a:'James Dashner',g:'t',c:'dy',p:119},
+      {i:21,s:'The Scorch Trials',e:'The Scorch Trials',a:'James Dashner',g:'t',c:'dy',p:119},
+      {i:22,s:'The Death Cure',e:'The Death Cure',a:'James Dashner',g:'t',c:'dy',p:119},
+      {i:23,s:'Eragon',e:'Eragon',a:'Christopher Paolini',g:'t',c:'fa',p:139},
+      {i:24,s:'Eldest',e:'Eldest',a:'Christopher Paolini',g:'t',c:'fa',p:149},
+      {i:25,s:'Bilbo - En hobbits äventyr',e:'The Hobbit',a:'J.R.R. Tolkien',g:'t',c:'fa',p:139},
+      {i:26,s:'Six of Crows',e:'Six of Crows',a:'Leigh Bardugo',g:'t',c:'fa',p:139},
+      {i:27,s:'Crooked Kingdom',e:'Crooked Kingdom',a:'Leigh Bardugo',g:'t',c:'fa',p:149},
+      {i:28,s:'Shadow and Bone',e:'Shadow and Bone',a:'Leigh Bardugo',g:'t',c:'fa',p:129},
+      {i:29,s:'En törne- och rosenkrona',e:'A Court of Thorns and Roses',a:'Sarah J. Maas',g:'t',c:'fa',p:159},
+      {i:30,s:'Throne of Glass',e:'Throne of Glass',a:'Sarah J. Maas',g:'t',c:'fa',p:149},
+      {i:31,s:'Om jag kunde drömma',e:'Twilight',a:'Stephenie Meyer',g:'t',c:'ro',p:119},
+      {i:32,s:'New Moon',e:'New Moon',a:'Stephenie Meyer',g:'t',c:'ro',p:119},
+      {i:33,s:'Förr eller senare exploderar jag',e:'The Fault in Our Stars',a:'John Green',g:'t',c:'co',p:109},
+      {i:34,s:'Letar efter Alaska',e:'Looking for Alaska',a:'John Green',g:'t',c:'co',p:109},
+      {i:35,s:'Pappersstäder',e:'Paper Towns',a:'John Green',g:'t',c:'co',p:109},
+      {i:36,s:'Eleanor & Park',e:'Eleanor & Park',a:'Rainbow Rowell',g:'t',c:'ro',p:109},
+      {i:37,s:'Vara där allting händer',e:'The Perks of Being a Wallflower',a:'Stephen Chbosky',g:'t',c:'co',p:109},
+      {i:38,s:'Tala',e:'Speak',a:'Laurie Halse Anderson',g:'t',c:'co',p:99},
+      {i:39,s:'Tretton skäl varför',e:'Thirteen Reasons Why',a:'Jay Asher',g:'t',c:'co',p:109},
+      {i:40,s:'The Hate U Give',e:'The Hate U Give',a:'Angie Thomas',g:'t',c:'co',p:129},
+      {i:41,s:'De dör båda till slut',e:'They Both Die at the End',a:'Adam Silvera',g:'t',c:'co',p:119},
+      {i:42,s:'Vi var lögnare',e:'We Were Liars',a:'E. Lockhart',g:'t',c:'co',p:109},
+      {i:43,s:'Children of Blood and Bone',e:'Children of Blood and Bone',a:'Tomi Adeyemi',g:'t',c:'fa',p:139},
+      {i:44,s:'En av oss ljuger',e:'One of Us Is Lying',a:'Karen M. McManus',g:'t',c:'th',p:119},
+      {i:45,s:'Outsiderna',e:'The Outsiders',a:'S.E. Hinton',g:'t',c:'co',p:99},
+      {i:46,s:'Boktjuven',e:'The Book Thief',a:'Markus Zusak',g:'t',c:'hi',p:129},
+      {i:47,s:'The Giver',e:'The Giver',a:'Lois Lowry',g:'t',c:'dy',p:99},
+      {i:48,s:'Wonder',e:'Wonder',a:'R.J. Palacio',g:'t',c:'co',p:109},
+      {i:49,s:'Anne Franks dagbok',e:"The Diary of a Young Girl",a:'Anne Frank',g:'t',c:'me',p:119},
+      {i:50,s:'Coraline',e:'Coraline',a:'Neil Gaiman',g:'t',c:'fa',p:99},
+
+      // ===== ADULTS (50) =====
+      {i:51,s:'Dune',e:'Dune',a:'Frank Herbert',g:'a',c:'sf',p:179},
+      {i:52,s:'Dune Messiah',e:'Dune Messiah',a:'Frank Herbert',g:'a',c:'sf',p:159},
+      {i:53,s:'1984',e:'1984',a:'George Orwell',g:'a',c:'dy',p:99},
+      {i:54,s:'Djurfarmen',e:'Animal Farm',a:'George Orwell',g:'a',c:'cl',p:89},
+      {i:55,s:'Du sköna nya värld',e:'Brave New World',a:'Aldous Huxley',g:'a',c:'dy',p:109},
+      {i:56,s:'Fahrenheit 451',e:'Fahrenheit 451',a:'Ray Bradbury',g:'a',c:'dy',p:99},
+      {i:57,s:'Dödssynden',e:'To Kill a Mockingbird',a:'Harper Lee',g:'a',c:'cl',p:119},
+      {i:58,s:'Den store Gatsby',e:'The Great Gatsby',a:'F. Scott Fitzgerald',g:'a',c:'cl',p:99},
+      {i:59,s:'Stolthet och fördom',e:'Pride and Prejudice',a:'Jane Austen',g:'a',c:'cl',p:99},
+      {i:60,s:'Emma',e:'Emma',a:'Jane Austen',g:'a',c:'cl',p:99},
+      {i:61,s:'Härskarringen: Ringens brödraskap',e:'The Lord of the Rings: The Fellowship of the Ring',a:'J.R.R. Tolkien',g:'a',c:'fa',p:179},
+      {i:62,s:'Härskarringen: De två tornen',e:'The Lord of the Rings: The Two Towers',a:'J.R.R. Tolkien',g:'a',c:'fa',p:179},
+      {i:63,s:'Härskarringen: Konungens återkomst',e:'The Lord of the Rings: The Return of the King',a:'J.R.R. Tolkien',g:'a',c:'fa',p:179},
+      {i:64,s:'Kampen om järntronen',e:'A Game of Thrones',a:'George R.R. Martin',g:'a',c:'fa',p:169},
+      {i:65,s:'Kungarnas krig',e:'A Clash of Kings',a:'George R.R. Martin',g:'a',c:'fa',p:169},
+      {i:66,s:'Svärdets makt',e:'A Storm of Swords',a:'George R.R. Martin',g:'a',c:'fa',p:179},
+      {i:67,s:'Män som hatar kvinnor',e:'The Girl with the Dragon Tattoo',a:'Stieg Larsson',g:'a',c:'th',p:149},
+      {i:68,s:'Flickan som lekte med elden',e:'The Girl Who Played with Fire',a:'Stieg Larsson',g:'a',c:'th',p:149},
+      {i:69,s:'Luftslottet som sprängdes',e:"The Girl Who Kicked the Hornet's Nest",a:'Stieg Larsson',g:'a',c:'th',p:149},
+      {i:70,s:'Försvunnen',e:'Gone Girl',a:'Gillian Flynn',g:'a',c:'th',p:129},
+      {i:71,s:'Sharp Objects',e:'Sharp Objects',a:'Gillian Flynn',g:'a',c:'th',p:129},
+      {i:72,s:'Den tysta patienten',e:'The Silent Patient',a:'Alex Michaelides',g:'a',c:'th',p:129},
+      {i:73,s:'Da Vinci-koden',e:'The Da Vinci Code',a:'Dan Brown',g:'a',c:'th',p:139},
+      {i:74,s:'Änglar och demoner',e:'Angels and Demons',a:'Dan Brown',g:'a',c:'th',p:139},
+      {i:75,s:'Sapiens',e:'Sapiens: A Brief History of Humankind',a:'Yuval Noah Harari',g:'a',c:'me',p:179},
+      {i:76,s:'Homo Deus',e:'Homo Deus',a:'Yuval Noah Harari',g:'a',c:'me',p:179},
+      {i:77,s:'Befrielsen',e:'Educated',a:'Tara Westover',g:'a',c:'me',p:149},
+      {i:78,s:'Min historia',e:'Becoming',a:'Michelle Obama',g:'a',c:'me',p:179},
+      {i:79,s:'Atomvanor',e:'Atomic Habits',a:'James Clear',g:'a',c:'me',p:159},
+      {i:80,s:'Alkemisten',e:'The Alchemist',a:'Paulo Coelho',g:'a',c:'cl',p:99},
+      {i:81,s:'Flyga drake',e:'The Kite Runner',a:'Khaled Hosseini',g:'a',c:'co',p:139},
+      {i:82,s:'Tusen strålande solar',e:'A Thousand Splendid Suns',a:'Khaled Hosseini',g:'a',c:'co',p:139},
+      {i:83,s:'Project Hail Mary',e:'Project Hail Mary',a:'Andy Weir',g:'a',c:'sf',p:159},
+      {i:84,s:'Den marsianska soldaten',e:'The Martian',a:'Andy Weir',g:'a',c:'sf',p:149},
+      {i:85,s:'Midnattsbiblioteket',e:'The Midnight Library',a:'Matt Haig',g:'a',c:'co',p:139},
+      {i:86,s:'Klara och solen',e:'Klara and the Sun',a:'Kazuo Ishiguro',g:'a',c:'sf',p:149},
+      {i:87,s:'Vanliga människor',e:'Normal People',a:'Sally Rooney',g:'a',c:'co',p:139},
+      {i:88,s:'Kemilektioner',e:'Lessons in Chemistry',a:'Bonnie Garmus',g:'a',c:'co',p:149},
+      {i:89,s:'Det slutar med oss',e:'It Ends with Us',a:'Colleen Hoover',g:'a',c:'ro',p:139},
+      {i:90,s:'Evelyn Hugos sju män',e:'The Seven Husbands of Evelyn Hugo',a:'Taylor Jenkins Reid',g:'a',c:'co',p:149},
+      {i:91,s:'Daisy Jones och The Six',e:'Daisy Jones and the Six',a:'Taylor Jenkins Reid',g:'a',c:'co',p:149},
+      {i:92,s:'Där kräftorna sjunger',e:'Where the Crawdads Sing',a:'Delia Owens',g:'a',c:'co',p:149},
+      {i:93,s:'Näktergalen',e:'The Nightingale',a:'Kristin Hannah',g:'a',c:'hi',p:159},
+      {i:94,s:'Allt det ljus vi inte ser',e:'All the Light We Cannot See',a:'Anthony Doerr',g:'a',c:'hi',p:159},
+      {i:95,s:'Steglitsan',e:'The Goldfinch',a:'Donna Tartt',g:'a',c:'co',p:169},
+      {i:96,s:'Älskade',e:'Beloved',a:'Toni Morrison',g:'a',c:'cl',p:129},
+      {i:97,s:'Hundra år av ensamhet',e:'One Hundred Years of Solitude',a:'Gabriel García Márquez',g:'a',c:'cl',p:149},
+      {i:98,s:'Brott och straff',e:'Crime and Punishment',a:'Fyodor Dostoyevsky',g:'a',c:'cl',p:149},
+      {i:99,s:'Krig och fred',e:'War and Peace',a:'Leo Tolstoy',g:'a',c:'cl',p:199},
+      {i:100,s:'Frankenstein',e:'Frankenstein',a:'Mary Shelley',g:'a',c:'cl',p:99},
+
+      // ===== SENIORS (50) =====
+      {i:101,s:'En man som heter Ove',e:'A Man Called Ove',a:'Fredrik Backman',g:'s',c:'co',p:139},
+      {i:102,s:'Min mormor hälsar och säger förlåt',e:'My Grandmother Sends Her Regards and Apologises',a:'Fredrik Backman',g:'s',c:'co',p:139},
+      {i:103,s:'Britt-Marie var här',e:'Britt-Marie Was Here',a:'Fredrik Backman',g:'s',c:'co',p:139},
+      {i:104,s:'Björnstad',e:'Beartown',a:'Fredrik Backman',g:'s',c:'co',p:159},
+      {i:105,s:'Vi mot er',e:'Us Against You',a:'Fredrik Backman',g:'s',c:'co',p:159},
+      {i:106,s:'Folk med ångest',e:'Anxious People',a:'Fredrik Backman',g:'s',c:'co',p:149},
+      {i:107,s:'Mordklubben på Coopers Chase',e:'The Thursday Murder Club',a:'Richard Osman',g:'s',c:'cm',p:139},
+      {i:108,s:'Mannen som dog två gånger',e:'The Man Who Died Twice',a:'Richard Osman',g:'s',c:'cm',p:149},
+      {i:109,s:'Kulan som missade',e:'The Bullet That Missed',a:'Richard Osman',g:'s',c:'cm',p:149},
+      {i:110,s:'Och så var de bara en',e:'And Then There Were None',a:'Agatha Christie',g:'s',c:'my',p:109},
+      {i:111,s:'Mord på Orientexpressen',e:'Murder on the Orient Express',a:'Agatha Christie',g:'s',c:'my',p:109},
+      {i:112,s:'Döden på Nilen',e:'Death on the Nile',a:'Agatha Christie',g:'s',c:'my',p:109},
+      {i:113,s:'Det mystiska fallet i Styles',e:'The Mysterious Affair at Styles',a:'Agatha Christie',g:'s',c:'my',p:99},
+      {i:114,s:'Mordet på Roger Ackroyd',e:'The Murder of Roger Ackroyd',a:'Agatha Christie',g:'s',c:'my',p:109},
+      {i:115,s:'ABC-morden',e:'The ABC Murders',a:'Agatha Christie',g:'s',c:'my',p:109},
+      {i:116,s:'Världens grundval',e:'The Pillars of the Earth',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:117,s:'Värld utan slut',e:'World Without End',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:118,s:'En eldpelare',e:'A Column of Fire',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:119,s:'Jättarnas fall',e:'Fall of Giants',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:120,s:'Nålsögat',e:'Eye of the Needle',a:'Ken Follett',g:'s',c:'th',p:129},
+      {i:121,s:'The Help',e:'The Help',a:'Kathryn Stockett',g:'s',c:'hi',p:149},
+      {i:122,s:'Broarna i Madison County',e:'The Bridges of Madison County',a:'Robert James Waller',g:'s',c:'ro',p:99},
+      {i:123,s:'Dagboken',e:'The Notebook',a:'Nicholas Sparks',g:'s',c:'ro',p:109},
+      {i:124,s:'Tisdagar med Morrie',e:'Tuesdays with Morrie',a:'Mitch Albom',g:'s',c:'me',p:109},
+      {i:125,s:'Binas hemliga liv',e:'The Secret Life of Bees',a:'Sue Monk Kidd',g:'s',c:'co',p:129},
+      {i:126,s:'En geishas memoarer',e:'Memoirs of a Geisha',a:'Arthur Golden',g:'s',c:'hi',p:149},
+      {i:127,s:'Lyckans tärningar',e:'The Joy Luck Club',a:'Amy Tan',g:'s',c:'co',p:129},
+      {i:128,s:'Tidsresenärens hustru',e:"The Time Traveler's Wife",a:'Audrey Niffenegger',g:'s',c:'ro',p:139},
+      {i:129,s:'En gentleman i Moskva',e:'A Gentleman in Moscow',a:'Amor Towles',g:'s',c:'hi',p:159},
+      {i:130,s:'Lincolnvägen',e:'The Lincoln Highway',a:'Amor Towles',g:'s',c:'hi',p:159},
+      {i:131,s:'Civilisationens regler',e:'Rules of Civility',a:'Amor Towles',g:'s',c:'hi',p:149},
+      {i:132,s:'Still Life',e:'Still Life',a:'Louise Penny',g:'s',c:'cm',p:129},
+      {i:133,s:'A Fatal Grace',e:'A Fatal Grace',a:'Louise Penny',g:'s',c:'cm',p:129},
+      {i:134,s:'Firman',e:'The Firm',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:135,s:'Pelikanrapporten',e:'The Pelican Brief',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:136,s:'En tid att döda',e:'A Time to Kill',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:137,s:'Killing Floor',e:'Killing Floor',a:'Lee Child',g:'s',c:'th',p:119},
+      {i:138,s:'Die Trying',e:'Die Trying',a:'Lee Child',g:'s',c:'th',p:119},
+      {i:139,s:'Född till brott',e:'Born a Crime',a:'Trevor Noah',g:'s',c:'me',p:139},
+      {i:140,s:'Bröderna Wright',e:'The Wright Brothers',a:'David McCullough',g:'s',c:'bi',p:159},
+      {i:141,s:'John Adams',e:'John Adams',a:'David McCullough',g:'s',c:'bi',p:179},
+      {i:142,s:'1776',e:'1776',a:'David McCullough',g:'s',c:'bi',p:159},
+      {i:143,s:'Team of Rivals',e:'Team of Rivals',a:'Doris Kearns Goodwin',g:'s',c:'bi',p:179},
+      {i:144,s:'Obruten',e:'Unbroken',a:'Laura Hillenbrand',g:'s',c:'bi',p:149},
+      {i:145,s:'Pojkarna i båten',e:'The Boys in the Boat',a:'Daniel James Brown',g:'s',c:'hi',p:149},
+      {i:146,s:'Djävulen i den vita staden',e:'The Devil in the White City',a:'Erik Larson',g:'s',c:'hi',p:149},
+      {i:147,s:'Rebecca',e:'Rebecca',a:'Daphne du Maurier',g:'s',c:'cl',p:109},
+      {i:148,s:'Ljuset mellan haven',e:'The Light Between Oceans',a:'M.L. Stedman',g:'s',c:'hi',p:129},
+      {i:149,s:'Innan vi var era',e:'Before We Were Yours',a:'Lisa Wingate',g:'s',c:'hi',p:139},
+      {i:150,s:'Det röda tältet',e:'The Red Tent',a:'Anita Diamant',g:'s',c:'hi',p:139},
+
+      // ===== TEENS (151-200) =====
+      {i:151,s:'Twilight: Förmörkelse',e:'Twilight: Eclipse',a:'Stephenie Meyer',g:'t',c:'ro',p:119},
+      {i:152,s:'Twilight: Gryning',e:'Twilight: Breaking Dawn',a:'Stephenie Meyer',g:'t',c:'ro',p:139},
+      {i:153,s:'Brisingr',e:'Brisingr',a:'Christopher Paolini',g:'t',c:'fa',p:159},
+      {i:154,s:'Arvet',e:'Inheritance',a:'Christopher Paolini',g:'t',c:'fa',p:179},
+      {i:155,s:'Den försvunne hjälten',e:'The Lost Hero',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423113461'},
+      {i:156,s:'Neptunus son',e:'The Son of Neptune',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423140597'},
+      {i:157,s:'Athenas märke',e:'The Mark of Athena',a:'Rick Riordan',g:'t',c:'fa',p:139,isbn:'9781423140603'},
+      {i:158,s:'Hades hus',e:'The House of Hades',a:'Rick Riordan',g:'t',c:'fa',p:139,isbn:'9781423146728'},
+      {i:159,s:'Olympens blod',e:'The Blood of Olympus',a:'Rick Riordan',g:'t',c:'fa',p:139,isbn:'9781423146735'},
+      {i:160,s:'Magnus Chase: Sommarens svärd',e:'Magnus Chase: The Sword of Summer',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423160915'},
+      {i:161,s:'Magnus Chase: Tors hammare',e:'Magnus Chase: The Hammer of Thor',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423160922'},
+      {i:162,s:'Trials of Apollo: Det dolda oraklet',e:'Trials of Apollo: The Hidden Oracle',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781484732748'},
+      {i:163,s:'Kane Chronicles: Den röda pyramiden',e:'The Kane Chronicles: The Red Pyramid',a:'Rick Riordan',g:'t',c:'fa',p:129,isbn:'9781423113386'},
+      {i:164,s:'Midnattens krona',e:'Crown of Midnight',a:'Sarah J. Maas',g:'t',c:'fa',p:149},
+      {i:165,s:'Eldens arvinge',e:'Heir of Fire',a:'Sarah J. Maas',g:'t',c:'fa',p:149},
+      {i:166,s:'En domstol av dimma och raseri',e:'A Court of Mist and Fury',a:'Sarah J. Maas',g:'t',c:'fa',p:159},
+      {i:167,s:'En domstol av vingar och förödelse',e:'A Court of Wings and Ruin',a:'Sarah J. Maas',g:'t',c:'fa',p:159},
+      {i:168,s:'Den grymma prinsen',e:'The Cruel Prince',a:'Holly Black',g:'t',c:'fa',p:139},
+      {i:169,s:'Den onde kungen',e:'The Wicked King',a:'Holly Black',g:'t',c:'fa',p:139},
+      {i:170,s:'Röd drottning',e:'Red Queen',a:'Victoria Aveyard',g:'t',c:'fa',p:129},
+      {i:171,s:'En glöd i askan',e:'An Ember in the Ashes',a:'Sabaa Tahir',g:'t',c:'fa',p:139},
+      {i:172,s:'Cinder',e:'Cinder',a:'Marissa Meyer',g:'t',c:'sf',p:129},
+      {i:173,s:'Stad av ben',e:'City of Bones',a:'Cassandra Clare',g:'t',c:'fa',p:129},
+      {i:174,s:'Stad av aska',e:'City of Ashes',a:'Cassandra Clare',g:'t',c:'fa',p:129},
+      {i:175,s:'Caraval',e:'Caraval',a:'Stephanie Garber',g:'t',c:'fa',p:139},
+      {i:176,s:'Aristoteles och Dante upptäcker universums hemligheter',e:'Aristotle and Dante Discover the Secrets of the Universe',a:'Benjamin Alire Sáenz',g:'t',c:'co',p:119},
+      {i:177,s:'Alla ljusa platser',e:'All the Bright Places',a:'Jennifer Niven',g:'t',c:'co',p:119},
+      {i:178,s:'Lång väg ner',e:'Long Way Down',a:'Jason Reynolds',g:'t',c:'co',p:99},
+      {i:179,s:'Om jag stannar',e:'If I Stay',a:'Gayle Forman',g:'t',c:'co',p:109},
+      {i:180,s:'Solen är också en stjärna',e:'The Sun Is Also a Star',a:'Nicola Yoon',g:'t',c:'ro',p:119},
+      {i:181,s:'Kära Martin',e:'Dear Martin',a:'Nic Stone',g:'t',c:'co',p:119},
+      {i:182,s:'Sköldpaddor hela vägen ner',e:'Turtles All the Way Down',a:'John Green',g:'t',c:'co',p:119},
+      {i:183,s:'Fangirl',e:'Fangirl',a:'Rainbow Rowell',g:'t',c:'co',p:129},
+      {i:184,s:'Stjärnstoft',e:'Stardust',a:'Neil Gaiman',g:'t',c:'fa',p:119},
+      {i:185,s:'Kyrkogårdens bok',e:'The Graveyard Book',a:'Neil Gaiman',g:'t',c:'fa',p:119},
+      {i:186,s:'Hål',e:'Holes',a:'Louis Sachar',g:'t',c:'co',p:99},
+      {i:187,s:'Bron till Terabithia',e:'Bridge to Terabithia',a:'Katherine Paterson',g:'t',c:'co',p:99},
+      {i:188,s:'Yxan',e:'Hatchet',a:'Gary Paulsen',g:'t',c:'ad',p:99},
+      {i:189,s:'En tidsveck',e:'A Wrinkle in Time',a:"Madeleine L'Engle",g:'t',c:'sf',p:99},
+      {i:190,s:'Prinsessbruden',e:'The Princess Bride',a:'William Goldman',g:'t',c:'fa',p:129},
+      {i:191,s:'Räkna stjärnorna',e:'Number the Stars',a:'Lois Lowry',g:'t',c:'hi',p:99},
+      {i:192,s:'Westingspelet',e:'The Westing Game',a:'Ellen Raskin',g:'t',c:'my',p:99},
+      {i:193,s:'Gå två månvarv',e:'Walk Two Moons',a:'Sharon Creech',g:'t',c:'co',p:99},
+      {i:194,s:'Tuck och evigheten',e:'Tuck Everlasting',a:'Natalie Babbitt',g:'t',c:'fa',p:99},
+      {i:195,s:'Det fantastiska tullhuset',e:'The Phantom Tollbooth',a:'Norton Juster',g:'t',c:'fa',p:109},
+      {i:196,s:'Såld',e:'Sold',a:'Patricia McCormick',g:'t',c:'co',p:109},
+      {i:197,s:'Le!',e:'Smile',a:'Raina Telgemeier',g:'t',c:'co',p:119},
+      {i:198,s:'Drama',e:'Drama',a:'Raina Telgemeier',g:'t',c:'co',p:119},
+      {i:199,s:'Mrs. Basils röriga arkiv',e:'From the Mixed-Up Files of Mrs. Basil E. Frankweiler',a:'E.L. Konigsburg',g:'t',c:'my',p:99},
+      {i:200,s:'Arvslekarna',e:'The Inheritance Games',a:'Jennifer Lynn Barnes',g:'t',c:'my',p:139},
+
+      // ===== ADULTS (201-250) =====
+      {i:201,s:'Dunes barn',e:'Children of Dune',a:'Frank Herbert',g:'a',c:'sf',p:159},
+      {i:202,s:'Dunes gudkejsare',e:'God Emperor of Dune',a:'Frank Herbert',g:'a',c:'sf',p:159},
+      {i:203,s:'Dracula',e:'Dracula',a:'Bram Stoker',g:'a',c:'hr',p:99},
+      {i:204,s:'Dorian Grays porträtt',e:'The Picture of Dorian Gray',a:'Oscar Wilde',g:'a',c:'cl',p:99},
+      {i:205,s:'Jane Eyre',e:'Jane Eyre',a:'Charlotte Brontë',g:'a',c:'cl',p:119},
+      {i:206,s:'Svindlande höjder',e:'Wuthering Heights',a:'Emily Brontë',g:'a',c:'cl',p:109},
+      {i:207,s:'Anna Karenina',e:'Anna Karenina',a:'Leo Tolstoy',g:'a',c:'cl',p:179},
+      {i:208,s:'De eländiga',e:'Les Misérables',a:'Victor Hugo',g:'a',c:'cl',p:199},
+      {i:209,s:'Greven av Monte Cristo',e:'The Count of Monte Cristo',a:'Alexandre Dumas',g:'a',c:'cl',p:189},
+      {i:210,s:'De tre musketörerna',e:'The Three Musketeers',a:'Alexandre Dumas',g:'a',c:'cl',p:149},
+      {i:211,s:'Bröderna Karamazov',e:'The Brothers Karamazov',a:'Fyodor Dostoyevsky',g:'a',c:'cl',p:179},
+      {i:212,s:'Räddaren i nöden',e:'The Catcher in the Rye',a:'J.D. Salinger',g:'a',c:'cl',p:109},
+      {i:213,s:'Glaskupan',e:'The Bell Jar',a:'Sylvia Plath',g:'a',c:'cl',p:109},
+      {i:214,s:'Moment 22',e:'Catch-22',a:'Joseph Heller',g:'a',c:'cl',p:129},
+      {i:215,s:'Slakthus 5',e:'Slaughterhouse-Five',a:'Kurt Vonnegut',g:'a',c:'cl',p:109},
+      {i:216,s:'Flugornas herre',e:'Lord of the Flies',a:'William Golding',g:'a',c:'cl',p:109},
+      {i:217,s:'A Clockwork Orange',e:'A Clockwork Orange',a:'Anthony Burgess',g:'a',c:'dy',p:119},
+      {i:218,s:'Tjänarinnans berättelse',e:"The Handmaid's Tale",a:'Margaret Atwood',g:'a',c:'dy',p:139},
+      {i:219,s:'En kråkfest',e:'A Feast for Crows',a:'George R.R. Martin',g:'a',c:'fa',p:179},
+      {i:220,s:'En dans med drakar',e:'A Dance with Dragons',a:'George R.R. Martin',g:'a',c:'fa',p:189},
+      {i:221,s:'Verity',e:'Verity',a:'Colleen Hoover',g:'a',c:'th',p:139},
+      {i:222,s:'Carrie Soto är tillbaka',e:'Carrie Soto Is Back',a:'Taylor Jenkins Reid',g:'a',c:'co',p:149},
+      {i:223,s:'Malibu Rising',e:'Malibu Rising',a:'Taylor Jenkins Reid',g:'a',c:'co',p:149},
+      {i:224,s:'Samtal med vänner',e:'Conversations with Friends',a:'Sally Rooney',g:'a',c:'co',p:129},
+      {i:225,s:'De fyra vindarna',e:'The Four Winds',a:'Kristin Hannah',g:'a',c:'hi',p:159},
+      {i:226,s:'Den stora ensamheten',e:'The Great Alone',a:'Kristin Hannah',g:'a',c:'co',p:159},
+      {i:227,s:'Pachinko',e:'Pachinko',a:'Min Jin Lee',g:'a',c:'hi',p:159},
+      {i:228,s:'Den försvinnande halvan',e:'The Vanishing Half',a:'Brit Bennett',g:'a',c:'co',p:149},
+      {i:229,s:'Konsten att skita i (mest) allt',e:'The Subtle Art of Not Giving a F*ck',a:'Mark Manson',g:'a',c:'me',p:139},
+      {i:230,s:'De 7 goda vanorna',e:'The 7 Habits of Highly Effective People',a:'Stephen R. Covey',g:'a',c:'me',p:179},
+      {i:231,s:'Outliers',e:'Outliers',a:'Malcolm Gladwell',g:'a',c:'me',p:149},
+      {i:232,s:'Tänka, snabbt och långsamt',e:'Thinking, Fast and Slow',a:'Daniel Kahneman',g:'a',c:'me',p:179},
+      {i:233,s:'Steve Jobs',e:'Steve Jobs',a:'Walter Isaacson',g:'a',c:'bi',p:189},
+      {i:234,s:'Shoe Dog',e:'Shoe Dog',a:'Phil Knight',g:'a',c:'bi',p:159},
+      {i:235,s:'Lincoln i bardo',e:'Lincoln in the Bardo',a:'George Saunders',g:'a',c:'hi',p:139},
+      {i:236,s:'Imorgon, och imorgon, och imorgon',e:'Tomorrow, and Tomorrow, and Tomorrow',a:'Gabrielle Zevin',g:'a',c:'co',p:159},
+      {i:237,s:'Amerikanska gudar',e:'American Gods',a:'Neil Gaiman',g:'a',c:'fa',p:149},
+      {i:238,s:'Lev nu',e:'The Power of Now',a:'Eckhart Tolle',g:'a',c:'me',p:139},
+      {i:239,s:'Livet måste ha mening',e:"Man's Search for Meaning",a:'Viktor E. Frankl',g:'a',c:'me',p:119},
+      {i:240,s:'Vanans makt',e:'The Power of Habit',a:'Charles Duhigg',g:'a',c:'me',p:149},
+      {i:241,s:'Tyst',e:'Quiet',a:'Susan Cain',g:'a',c:'me',p:149},
+      {i:242,s:'Bad Blood',e:'Bad Blood',a:'John Carreyrou',g:'a',c:'me',p:149},
+      {i:243,s:'Den blommande månens mördare',e:'Killers of the Flower Moon',a:'David Grann',g:'a',c:'hi',p:149},
+      {i:244,s:'Open',e:'Open',a:'Andre Agassi',g:'a',c:'bi',p:149},
+      {i:245,s:'Born to Run',e:'Born to Run',a:'Christopher McDougall',g:'a',c:'me',p:139},
+      {i:246,s:'Just Mercy',e:'Just Mercy',a:'Bryan Stevenson',g:'a',c:'me',p:149},
+      {i:247,s:'Henrietta Lacks odödliga liv',e:'The Immortal Life of Henrietta Lacks',a:'Rebecca Skloot',g:'a',c:'bi',p:139},
+      {i:248,s:'Ät, be, älska',e:'Eat Pray Love',a:'Elizabeth Gilbert',g:'a',c:'me',p:139},
+      {i:249,s:'Det praktfulla och det förfärliga',e:'The Splendid and the Vile',a:'Erik Larson',g:'a',c:'hi',p:159},
+      {i:250,s:'Apollomorden',e:'The Apollo Murders',a:'Chris Hadfield',g:'a',c:'th',p:149},
+
+      // ===== SENIORS (251-300) =====
+      {i:251,s:'Den sista djävulen',e:'The Last Devil to Die',a:'Richard Osman',g:'s',c:'cm',p:149},
+      {i:252,s:'Liket i biblioteket',e:'The Body in the Library',a:'Agatha Christie',g:'s',c:'my',p:99},
+      {i:253,s:'Hercule Poirots jul',e:"Hercule Poirot's Christmas",a:'Agatha Christie',g:'s',c:'my',p:99},
+      {i:254,s:'Fem små grisar',e:'Five Little Pigs',a:'Agatha Christie',g:'s',c:'my',p:99},
+      {i:255,s:'Spegeln sprack från sida till sida',e:"The Mirror Crack'd from Side to Side",a:'Agatha Christie',g:'s',c:'my',p:99},
+      {i:256,s:'Evighetens rand',e:'Edge of Eternity',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:257,s:'Världens vinter',e:'Winter of the World',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:258,s:'Aftonen och morgonen',e:'The Evening and the Morning',a:'Ken Follett',g:'s',c:'hi',p:189},
+      {i:259,s:'Operation Hornet',e:'Hornet Flight',a:'Ken Follett',g:'s',c:'th',p:139},
+      {i:260,s:'Gökens rop',e:"The Cuckoo's Calling",a:'Robert Galbraith',g:'s',c:'my',p:139},
+      {i:261,s:'Silkesmasken',e:'The Silkworm',a:'Robert Galbraith',g:'s',c:'my',p:139},
+      {i:262,s:'Ondskans karriär',e:'Career of Evil',a:'Robert Galbraith',g:'s',c:'my',p:149},
+      {i:263,s:'Dödligt vit',e:'Lethal White',a:'Robert Galbraith',g:'s',c:'my',p:159},
+      {i:264,s:'En rulle blå tråd',e:'A Spool of Blue Thread',a:'Anne Tyler',g:'s',c:'co',p:139},
+      {i:265,s:'Saint Maybe',e:'Saint Maybe',a:'Anne Tyler',g:'s',c:'co',p:129},
+      {i:266,s:'Den glömda trädgården',e:'The Forgotten Garden',a:'Kate Morton',g:'s',c:'hi',p:149},
+      {i:267,s:'Sjöhuset',e:'The Lake House',a:'Kate Morton',g:'s',c:'hi',p:149},
+      {i:268,s:'Hemlighetens väktare',e:'The Secret Keeper',a:'Kate Morton',g:'s',c:'hi',p:149},
+      {i:269,s:'Huset vid Riverton',e:'The House at Riverton',a:'Kate Morton',g:'s',c:'hi',p:149},
+      {i:270,s:'Min systers vakt',e:"My Sister's Keeper",a:'Jodi Picoult',g:'s',c:'co',p:139},
+      {i:271,s:'Små stora saker',e:'Small Great Things',a:'Jodi Picoult',g:'s',c:'co',p:149},
+      {i:272,s:'Berätterskan',e:'The Storyteller',a:'Jodi Picoult',g:'s',c:'co',p:149},
+      {i:273,s:'Te-flickan',e:'The Tea Girl of Hummingbird Lane',a:'Lisa See',g:'s',c:'hi',p:149},
+      {i:274,s:'Snöblomman och den hemliga solfjädern',e:'Snow Flower and the Secret Fan',a:'Lisa See',g:'s',c:'hi',p:139},
+      {i:275,s:'Havskvinnornas ö',e:'The Island of Sea Women',a:'Lisa See',g:'s',c:'hi',p:149},
+      {i:276,s:'Ett träd växer i Brooklyn',e:'A Tree Grows in Brooklyn',a:'Betty Smith',g:'s',c:'cl',p:129},
+      {i:277,s:'Fem som möts i himlen',e:'The Five People You Meet in Heaven',a:'Mitch Albom',g:'s',c:'co',p:119},
+      {i:278,s:'A.J. Fikrys berättade liv',e:'The Storied Life of A.J. Fikry',a:'Gabrielle Zevin',g:'s',c:'co',p:129},
+      {i:279,s:'Boken om förlorade vänner',e:'The Book of Lost Friends',a:'Lisa Wingate',g:'s',c:'hi',p:139},
+      {i:280,s:'Mirakelåret',e:'Year of Wonders',a:'Geraldine Brooks',g:'s',c:'hi',p:129},
+      {i:281,s:'Bokens människor',e:'People of the Book',a:'Geraldine Brooks',g:'s',c:'hi',p:139},
+      {i:282,s:'Regnmakaren',e:'The Rainmaker',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:283,s:'Klienten',e:'The Client',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:284,s:'Kammaren',e:'The Chamber',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:285,s:'Den galna juryn',e:'The Runaway Jury',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:286,s:'Kompanjonen',e:'The Partner',a:'John Grisham',g:'s',c:'th',p:129},
+      {i:287,s:'Snubbeltråd',e:'Tripwire',a:'Lee Child',g:'s',c:'th',p:119},
+      {i:288,s:'Echo Burning',e:'Echo Burning',a:'Lee Child',g:'s',c:'th',p:119},
+      {i:289,s:'Övertalaren',e:'Persuader',a:'Lee Child',g:'s',c:'th',p:119},
+      {i:290,s:'Den grymmaste månaden',e:'The Cruelest Month',a:'Louise Penny',g:'s',c:'cm',p:129},
+      {i:291,s:'En regel mot mord',e:'A Rule Against Murder',a:'Louise Penny',g:'s',c:'cm',p:129},
+      {i:292,s:'Den brutala berättelsen',e:'The Brutal Telling',a:'Louise Penny',g:'s',c:'cm',p:129},
+      {i:293,s:'Begrav dina döda',e:'Bury Your Dead',a:'Louise Penny',g:'s',c:'cm',p:129},
+      {i:294,s:'Pigan',e:'The Maid',a:'Nita Prose',g:'s',c:'my',p:139},
+      {i:295,s:'En vandring att minnas',e:'A Walk to Remember',a:'Nicholas Sparks',g:'s',c:'ro',p:99},
+      {i:296,s:'Käre John',e:'Dear John',a:'Nicholas Sparks',g:'s',c:'ro',p:109},
+      {i:297,s:'Den lyckliga',e:'The Lucky One',a:'Nicholas Sparks',g:'s',c:'ro',p:109},
+      {i:298,s:'Postdamen',e:'The Postmistress',a:'Sarah Blake',g:'s',c:'hi',p:129},
+      {i:299,s:'Vart är du, Bernadette?',e:"Where'd You Go, Bernadette",a:'Maria Semple',g:'s',c:'co',p:129},
+      {i:300,s:'Fransk fläta',e:'French Braid',a:'Anne Tyler',g:'s',c:'co',p:139}
+    ];
+
+    // ===== TOP 10 MOST READ BOOKS OF ALL TIME =====
+    // Estimated total copies sold/distributed worldwide, based on widely cited
+    // bibliography research (numbers are approximate — exact figures vary by source).
+    // ISBNs are included so the cover loader can fetch the right cover by ISBN.
+    const topBooks = [
+      { rank: 1, sv: 'Don Quijote', en: 'Don Quixote',
+        author: 'Miguel de Cervantes', year: 1605, isbn: '9780060934347',
+        sold: 500000000, color: '#7B3F00' },
+      { rank: 2, sv: 'En berättelse om två städer', en: 'A Tale of Two Cities',
+        author: 'Charles Dickens', year: 1859, isbn: '9780486406510',
+        sold: 200000000, color: '#5D2E46' },
+      { rank: 3, sv: 'Sagan om ringen', en: 'The Lord of the Rings',
+        author: 'J.R.R. Tolkien', year: 1954, isbn: '9780544003415',
+        sold: 150000000, color: '#3D5A40' },
+      { rank: 4, sv: 'Lille prinsen', en: 'The Little Prince',
+        author: 'Antoine de Saint-Exupéry', year: 1943, isbn: '9780156012195',
+        sold: 200000000, color: '#1F3D5C' },
+      { rank: 5, sv: 'Harry Potter och de vises sten', en: 'Harry Potter and the Philosopher’s Stone',
+        author: 'J.K. Rowling', year: 1997, isbn: '9780747532699',
+        sold: 120000000, color: '#7D1D2E' },
+      { rank: 6, sv: 'Och så var de borta', en: 'And Then There Were None',
+        author: 'Agatha Christie', year: 1939, isbn: '9780062073488',
+        sold: 100000000, color: '#1F1F1F' },
+      { rank: 7, sv: 'Drömmar om röda gemak', en: 'Dream of the Red Chamber',
+        author: 'Cao Xueqin', year: 1791, isbn: '9780140443714',
+        sold: 100000000, color: '#8B2C1C' },
+      { rank: 8, sv: 'Bilbo — En hobbits äventyr', en: 'The Hobbit',
+        author: 'J.R.R. Tolkien', year: 1937, isbn: '9780547928227',
+        sold: 100000000, color: '#4A6B3A' },
+      { rank: 9, sv: 'Da Vinci-koden', en: 'The Da Vinci Code',
+        author: 'Dan Brown', year: 2003, isbn: '9780307474278',
+        sold: 80000000, color: '#3A1F1F' },
+      { rank: 10, sv: 'Alkemisten', en: 'The Alchemist',
+        author: 'Paulo Coelho', year: 1988, isbn: '9780062315007',
+        sold: 65000000, color: '#5C4A2A' }
+    ];
+
+    // Map: catalog book id -> top10 rank (for books that appear on both lists).
+    // We display a gold ribbon on these books in the main catalog.
+    const topRankByBookId = {
+      1:   5,   // Harry Potter and the Sorcerer's/Philosopher's Stone
+      25:  8,   // The Hobbit
+      61:  3,   // The Lord of the Rings: Fellowship of the Ring
+      73:  9,   // The Da Vinci Code
+      80:  10,  // The Alchemist
+      110: 6    // And Then There Were None
+    };
+    function getTopRank(bookId) { return topRankByBookId[bookId] || null; }
+
+    // ===== TRANSLATIONS =====
+    const translations = {
+      sv: {
+        'nav.browse':'Bläddra', 'nav.new':'Nytt', 'nav.account':'Konto',
+        'hero.title':'Hitta ditt nästa äventyr',
+        'hero.subtitle':'Böcker för alla åldrar, levererade hem till dig.',
+        'search.placeholder':'Sök efter en bok eller författare...',
+        'search.button':'Sök',
+        'age.teens':'Tonåringar', 'age.adults':'Vuxna', 'age.seniors':'Seniorer',
+        'cat.all':'Alla genrer',
+        'results.showing':'Visar {n} böcker',
+        'results.found':'Hittade {n} böcker som matchar "{q}"',
+        'results.none':'Inga böcker hittades',
+        'results.tryAgain':'Försök med en annan sökning eller en annan åldersgrupp.',
+        'modal.addCart':'Lägg i varukorgen',
+        'modal.added':'Tillagd i varukorgen!',
+        'modal.chooseLang':'Vilket språk vill du beställa på?',
+        'modal.svEdition':'Svensk utgåva',
+        'modal.enEdition':'English edition',
+        'cart.title':'Din varukorg',
+        'cart.empty':'Varukorgen är tom',
+        'cart.emptyHint':'Lägg till några böcker så börjar äventyret!',
+        'cart.remove':'Ta bort',
+        'cart.subtotal':'Delsumma',
+        'cart.shipping':'Frakt',
+        'cart.free':'Gratis',
+        'cart.total':'Totalt',
+        'cart.checkout':'Gå till kassan',
+        'cart.freeHint':'Lägg till {n} kr till för fri frakt!',
+        'checkout.back':'← Tillbaka till butiken',
+        'checkout.title':'Kassa',
+        'checkout.contact':'Kontaktuppgifter',
+        'checkout.email':'E-post',
+        'checkout.phone':'Telefon (valfritt)',
+        'checkout.shipping':'Leveransadress',
+        'checkout.name':'För- och efternamn',
+        'checkout.street':'Gata och nummer',
+        'checkout.postal':'Postnummer',
+        'checkout.city':'Stad',
+        'checkout.payment':'Betalmetod',
+        'checkout.klarnaDesc':'Faktura — betala om 30 dagar',
+        'checkout.swishDesc':'Betala med din mobil',
+        'checkout.card':'Kort',
+        'checkout.cardDesc':'Visa, Mastercard, Amex',
+        'checkout.order':'Din beställning',
+        'checkout.placeOrder':'Slutför köp',
+        'checkout.terms':'Genom att slutföra köpet godkänner du våra villkor och integritetspolicy.',
+        'checkout.fillFields':'Vänligen fyll i alla obligatoriska fält.',
+        'checkout.invalidEmail':'Ogiltig e-postadress.',
+        'checkout.invalidPostal':'Postnummer ska vara 5 siffror (t.ex. 123 45).',
+        'conf.title':'Tack för din beställning!',
+        'conf.orderNum':'Ordernummer:',
+        'conf.shipTo':'Skickas till:',
+        'conf.delivery':'Beräknad leverans:',
+        'conf.payment':'Betalning:',
+        'conf.total':'Totalt:',
+        'conf.emailNote':'En orderbekräftelse har skickats till din e-post.',
+        'conf.continue':'Fortsätt handla',
+        'nav.signin':'Logga in',
+        'nav.account':'Konto',
+        'auth.welcome':'Välkommen till Nordblad',
+        'auth.subtitle':'Spara din leveransadress och se dina beställningar',
+        'auth.signinTab':'Logga in',
+        'auth.signupTab':'Skapa konto',
+        'auth.name':'För- och efternamn',
+        'auth.email':'E-post',
+        'auth.password':'Lösenord',
+        'auth.passwordHelper':'Minst 6 tecken',
+        'auth.signinBtn':'Logga in',
+        'auth.signupBtn':'Skapa konto',
+        'auth.disclaimer':'Demo: konton sparas endast i din webbläsare. Använd inte ett riktigt lösenord.',
+        'auth.errEmpty':'Vänligen fyll i alla fält.',
+        'auth.errEmail':'Ogiltig e-postadress.',
+        'auth.errPwShort':'Lösenordet måste vara minst 6 tecken.',
+        'auth.errExists':'Ett konto med den e-posten finns redan. Försök att logga in.',
+        'auth.errNotFound':'Inget konto hittades. Skapa ett konto först.',
+        'auth.errBadPw':'Fel lösenord. Försök igen.',
+        'auth.successSignup':'Konto skapat! Välkommen, {n}.',
+        'auth.successSignin':'Välkommen tillbaka, {n}!',
+        'menu.greeting':'Hej',
+        'menu.myAccount':'Mitt konto',
+        'menu.myOrders':'Mina beställningar',
+        'menu.signout':'Logga ut',
+        'account.back':'← Tillbaka till butiken',
+        'account.title':'Mitt konto',
+        'account.profile':'Profil',
+        'account.name':'Namn',
+        'account.email':'E-post',
+        'account.street':'Gata och nummer',
+        'account.postal':'Postnummer',
+        'account.city':'Stad',
+        'account.phone':'Telefon',
+        'account.save':'Spara ändringar',
+        'account.saved':'Sparat ✓',
+        'account.orders':'Mina beställningar',
+        'account.noOrders':'Inga beställningar än. Hitta din nästa bok i butiken!',
+        'account.orderDate':'Beställd',
+        'account.orderStatus':'Bekräftad',
+        'account.orderTotal':'Totalt',
+        'nav.top10':'Topp 10',
+        'top10.badge':'Bibliotekets hall of fame',
+        'top10.title':'Topp 10 mest lästa böcker',
+        'top10.subtitle':'Genom tiderna — uppskattade totala upplagor världen över',
+        'top10.readers':'läsare',
+        'top10.million':'miljoner',
+        'top10.footnote':'Siffrorna är uppskattningar från olika bokhistoriska källor. Religiösa texter (Bibeln, Koranen m.fl.) räknas inte med eftersom de ofta delas ut gratis och inte säljs.',
+        'top10.ribbonShort':'Topp 10',
+        'top10.ribbonTitle':'Plats {n} på Topp 10 mest lästa böcker',
+        'top10.modalLabel':'av alla tiders mest lästa',
+        'footer.privacy':'Integritet & cookies',
+        'footer.reconsent':'Hantera samtycke',
+        'consent.title':'Vi använder lagring i din webbläsare',
+        'consent.body':'Nordblad sparar din varukorg, ditt konto och språkval lokalt på din enhet — ingen data skickas till oss eller någon annan. Du kan ta bort dem när som helst.',
+        'consent.learnMore':'Läs vår integritetspolicy.',
+        'consent.accept':'Jag förstår',
+        'consent.decline':'Endast nödvändigt',
+        'consent.declineToast':'Endast varukorg & språk sparas. Konton är avstängda i denna webbläsare.',
+        'privacy.title':'Integritet & cookies',
+        'privacy.updated':'Senast uppdaterad: maj 2026',
+        'privacy.showBanner':'Visa samtyckesbannern igen',
+        'privacy.clearData':'Radera all min data från denna webbläsare',
+        'privacy.clearedToast':'All data raderad. Sidan laddas om...',
+        'privacy.confirmClear':'Är du säker? Detta raderar din varukorg, ditt konto och alla beställningar — från denna webbläsare. Det går inte att ångra.',
+        'footer.text':'© 2026 Nordblad · Böcker för alla åldrar · Sverige'
+      },
+      en: {
+        'nav.browse':'Browse', 'nav.new':'New', 'nav.account':'Account',
+        'hero.title':'Find your next adventure',
+        'hero.subtitle':'Books for all ages, shipped to your door.',
+        'search.placeholder':'Search for a book or author...',
+        'search.button':'Search',
+        'age.teens':'Teens', 'age.adults':'Adults', 'age.seniors':'Seniors',
+        'cat.all':'All genres',
+        'results.showing':'Showing {n} books',
+        'results.found':'Found {n} books matching "{q}"',
+        'results.none':'No books found',
+        'results.tryAgain':'Try a different search or another age group.',
+        'modal.addCart':'Add to cart',
+        'modal.added':'Added to cart!',
+        'modal.chooseLang':'Which language would you like to order in?',
+        'modal.svEdition':'Swedish edition',
+        'modal.enEdition':'English edition',
+        'cart.title':'Your cart',
+        'cart.empty':'Your cart is empty',
+        'cart.emptyHint':'Add a few books to start the adventure!',
+        'cart.remove':'Remove',
+        'cart.subtotal':'Subtotal',
+        'cart.shipping':'Shipping',
+        'cart.free':'Free',
+        'cart.total':'Total',
+        'cart.checkout':'Go to checkout',
+        'cart.freeHint':'Add {n} kr more for free shipping!',
+        'checkout.back':'← Back to store',
+        'checkout.title':'Checkout',
+        'checkout.contact':'Contact information',
+        'checkout.email':'Email',
+        'checkout.phone':'Phone (optional)',
+        'checkout.shipping':'Shipping address',
+        'checkout.name':'Full name',
+        'checkout.street':'Street and number',
+        'checkout.postal':'Postal code',
+        'checkout.city':'City',
+        'checkout.payment':'Payment method',
+        'checkout.klarnaDesc':'Invoice — pay in 30 days',
+        'checkout.swishDesc':'Pay with your phone',
+        'checkout.card':'Card',
+        'checkout.cardDesc':'Visa, Mastercard, Amex',
+        'checkout.order':'Your order',
+        'checkout.placeOrder':'Place order',
+        'checkout.terms':'By placing the order you accept our terms and privacy policy.',
+        'checkout.fillFields':'Please fill in all required fields.',
+        'checkout.invalidEmail':'Invalid email address.',
+        'checkout.invalidPostal':'Postal code must be 5 digits (e.g. 123 45).',
+        'conf.title':'Thanks for your order!',
+        'conf.orderNum':'Order number:',
+        'conf.shipTo':'Shipping to:',
+        'conf.delivery':'Estimated delivery:',
+        'conf.payment':'Payment:',
+        'conf.total':'Total:',
+        'conf.emailNote':'A confirmation email has been sent to your address.',
+        'conf.continue':'Continue shopping',
+        'nav.signin':'Sign in',
+        'nav.account':'Account',
+        'auth.welcome':'Welcome to Nordblad',
+        'auth.subtitle':'Save your address and see your orders',
+        'auth.signinTab':'Sign in',
+        'auth.signupTab':'Create account',
+        'auth.name':'Full name',
+        'auth.email':'Email',
+        'auth.password':'Password',
+        'auth.passwordHelper':'At least 6 characters',
+        'auth.signinBtn':'Sign in',
+        'auth.signupBtn':'Create account',
+        'auth.disclaimer':'Demo: accounts are saved only in your browser. Don’t use a real password.',
+        'auth.errEmpty':'Please fill in all fields.',
+        'auth.errEmail':'Invalid email address.',
+        'auth.errPwShort':'Password must be at least 6 characters.',
+        'auth.errExists':'An account with that email already exists. Try signing in.',
+        'auth.errNotFound':'No account found. Create one first.',
+        'auth.errBadPw':'Wrong password. Try again.',
+        'auth.successSignup':'Account created! Welcome, {n}.',
+        'auth.successSignin':'Welcome back, {n}!',
+        'menu.greeting':'Hi',
+        'menu.myAccount':'My account',
+        'menu.myOrders':'My orders',
+        'menu.signout':'Sign out',
+        'account.back':'← Back to store',
+        'account.title':'My account',
+        'account.profile':'Profile',
+        'account.name':'Name',
+        'account.email':'Email',
+        'account.street':'Street and number',
+        'account.postal':'Postal code',
+        'account.city':'City',
+        'account.phone':'Phone',
+        'account.save':'Save changes',
+        'account.saved':'Saved ✓',
+        'account.orders':'My orders',
+        'account.noOrders':'No orders yet. Find your next book in the store!',
+        'account.orderDate':'Ordered',
+        'account.orderStatus':'Confirmed',
+        'account.orderTotal':'Total',
+        'nav.top10':'Top 10',
+        'top10.badge':'Library hall of fame',
+        'top10.title':'Top 10 most read books',
+        'top10.subtitle':'Of all time — estimated total copies worldwide',
+        'top10.readers':'readers',
+        'top10.million':'million',
+        'top10.footnote':'Numbers are estimates from various book-history sources. Religious texts (the Bible, the Qur’an, etc.) are not counted as they are often distributed freely rather than sold.',
+        'top10.ribbonShort':'Top 10',
+        'top10.ribbonTitle':'Ranked #{n} on the Top 10 most read books',
+        'top10.modalLabel':'of the most read books ever',
+        'footer.privacy':'Privacy & cookies',
+        'footer.reconsent':'Manage consent',
+        'consent.title':'We use storage in your browser',
+        'consent.body':'Nordblad saves your cart, your account, and your language preference locally on your device — no data is sent to us or anyone else. You can delete it any time.',
+        'consent.learnMore':'Read our privacy policy.',
+        'consent.accept':'I understand',
+        'consent.decline':'Necessary only',
+        'consent.declineToast':'Only cart & language will be saved. Accounts are disabled in this browser.',
+        'privacy.title':'Privacy & cookies',
+        'privacy.updated':'Last updated: May 2026',
+        'privacy.showBanner':'Show consent banner again',
+        'privacy.clearData':'Delete all my data from this browser',
+        'privacy.clearedToast':'All data deleted. Reloading...',
+        'privacy.confirmClear':'Are you sure? This will delete your cart, your account, and all orders — from this browser. This cannot be undone.',
+        'footer.text':'© 2026 Nordblad · Books for all ages · Sweden'
+      }
+    };
+
+    // ===== STATE =====
+    let currentLang = 'sv';
+    let currentAge = 't';
+    let currentCategory = 'all';
+    let currentSearch = '';
+    let currentModalBookId = null;
+    let cart = {}; // { bookId: quantity }
+    const FREE_SHIPPING_THRESHOLD = 299;
+    const SHIPPING_COST = 49;
+
+    // ===== HELPERS =====
+    function t(key) { return translations[currentLang][key] || key; }
+    function getTitle(book) { return currentLang === 'sv' ? book.s : book.e; }
+    function getCatLabel(c) { return categoryLabels[currentLang][c] || c; }
+
+    // ===== BOOK COVER LOADER =====
+    // Tries two different free book databases to find a cover for every book:
+    //   1. Google Books API   - really good coverage of popular books worldwide
+    //   2. Open Library       - Internet Archive's catalog, good for older/classic titles
+    // If both fail, the pretty colored fallback stays in place.
+    // We cache the result in localStorage so we never look up the same book twice.
+
+    async function loadCover(book, coverEl) {
+      if (!coverEl) return;
+      const cacheKey = 'nordblad_cover_v6_' + book.i;
+      let cached = null;
+      try { cached = localStorage.getItem(cacheKey); } catch(e) {}
+
+      if (cached === 'none') { coverEl.classList.remove('loading'); return; }
+      if (cached) { applyCover(coverEl, cached); return; }
+
+      let coverUrl = null;
+      const titles = getTitleVariations(book.e);
+
+      // Strategy 0: Direct ISBN (most reliable — book's unique barcode)
+      if (book.isbn) {
+        coverUrl = await tryIsbnCover(book.isbn);
+        if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+      }
+
+      // Strategy 1: Google Books with title + author
+      for (const title of titles) {
+        coverUrl = await tryGoogleBooks(title, book.a);
+        if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+      }
+
+      // Strategy 2: iTunes/Apple Books search (great for popular fiction)
+      for (const title of titles) {
+        coverUrl = await tryItunesBooks(title, book.a);
+        if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+      }
+
+      // Strategy 3: Open Library with title + author
+      for (const title of titles) {
+        coverUrl = await tryOpenLibrary(title, book.a);
+        if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+      }
+
+      // Strategy 4: Looser searches — title only, no author
+      for (const title of titles) {
+        coverUrl = await tryGoogleBooksLoose(title);
+        if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+        coverUrl = await tryOpenLibraryTitleOnly(title);
+        if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+      }
+
+      // Strategy 5: Swedish title (sometimes more reliable for Swedish editions)
+      if (book.s && book.s !== book.e) {
+        const svTitles = getTitleVariations(book.s);
+        for (const title of svTitles) {
+          coverUrl = await tryGoogleBooks(title, book.a);
+          if (coverUrl) return saveCover(coverEl, cacheKey, coverUrl);
+        }
+      }
+
+      // Nothing worked — remember that so we don't keep retrying
+      try { localStorage.setItem(cacheKey, 'none'); } catch(e) {}
+      coverEl.classList.remove('loading');
+    }
+
+    function saveCover(coverEl, cacheKey, url) {
+      try { localStorage.setItem(cacheKey, url); } catch(e) {}
+      applyCover(coverEl, url);
+    }
+
+    // iTunes/Apple Books cover search — uses Apple's public ebook search API
+    async function tryItunesBooks(title, author) {
+      try {
+        const q = title + ' ' + author;
+        const url = 'https://itunes.apple.com/search?term=' + encodeURIComponent(q) + '&media=ebook&limit=5';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.results) {
+          for (const item of data.results) {
+            if (item.artworkUrl100) {
+              // Upgrade the URL to get a much larger cover (Apple supports up to 600x600)
+              return item.artworkUrl100.replace('100x100bb', '600x600bb');
+            }
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    // Looser Google Books search — title only, no author. Useful for unique titles.
+    async function tryGoogleBooksLoose(title) {
+      try {
+        const url = 'https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(title) + '&maxResults=10';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.items) {
+          for (const item of data.items) {
+            if (item.volumeInfo && item.volumeInfo.imageLinks) {
+              const links = item.volumeInfo.imageLinks;
+              let img = links.thumbnail || links.smallThumbnail;
+              if (img) {
+                return img.replace('http://', 'https://').replace('&edge=curl', '').replace('zoom=1', 'zoom=2');
+              }
+            }
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    // Direct ISBN cover lookup on Open Library. Returns the URL only if a real cover exists
+    // (the ?default=false trick makes Open Library return 404 for missing covers instead of
+    // a generic placeholder image).
+    function tryIsbnCover(isbn) {
+      return new Promise(resolve => {
+        const url = 'https://covers.openlibrary.org/b/isbn/' + isbn + '-L.jpg?default=false';
+        const img = new Image();
+        img.onload = () => resolve(img.naturalWidth > 50 ? url : null);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    // Generates alternate ways to search for a book title. Real book databases store titles
+    // in many slightly different ways, so we try a few versions to find a match.
+    function getTitleVariations(title) {
+      const variations = [title];
+
+      // "Percy Jackson: The Lightning Thief" → also try "The Lightning Thief"
+      // "Härskarringen: Ringens brödraskap" → also try "Ringens brödraskap"
+      if (title.includes(':')) {
+        const afterColon = title.split(':').slice(1).join(':').trim();
+        if (afterColon) variations.push(afterColon);
+        const beforeColon = title.split(':')[0].trim();
+        if (beforeColon) variations.push(beforeColon);
+      }
+
+      // US vs UK Harry Potter title
+      if (title.includes("Sorcerer's Stone")) {
+        variations.push(title.replace("Sorcerer's Stone", "Philosopher's Stone"));
+      }
+
+      // Some series use "and the" before the subtitle
+      if (title.includes('Percy Jackson') && !title.includes('and the')) {
+        const sub = title.split(':').slice(1).join(':').trim();
+        if (sub) variations.push('Percy Jackson and the ' + sub.replace(/^The /, ''));
+      }
+
+      return variations;
+    }
+
+    async function tryGoogleBooks(title, author) {
+      try {
+        const q = 'intitle:' + encodeURIComponent(title) + '+inauthor:' + encodeURIComponent(author);
+        const url = 'https://www.googleapis.com/books/v1/volumes?q=' + q + '&maxResults=5';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.items) {
+          // Look through all results for the first one that has a cover image
+          for (const item of data.items) {
+            if (item.volumeInfo && item.volumeInfo.imageLinks) {
+              const links = item.volumeInfo.imageLinks;
+              let img = links.thumbnail || links.smallThumbnail;
+              if (img) {
+                return img.replace('http://', 'https://').replace('&edge=curl', '').replace('zoom=1', 'zoom=2');
+              }
+            }
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    async function tryOpenLibrary(title, author) {
+      try {
+        const url = 'https://openlibrary.org/search.json?title=' +
+          encodeURIComponent(title) + '&author=' + encodeURIComponent(author) + '&limit=3';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.docs) {
+          for (const doc of data.docs) {
+            if (doc.cover_i) return 'https://covers.openlibrary.org/b/id/' + doc.cover_i + '-L.jpg';
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    async function tryOpenLibraryTitleOnly(title) {
+      try {
+        const url = 'https://openlibrary.org/search.json?title=' + encodeURIComponent(title) + '&limit=3';
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.docs) {
+          for (const doc of data.docs) {
+            if (doc.cover_i) return 'https://covers.openlibrary.org/b/id/' + doc.cover_i + '-L.jpg';
+          }
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    // Pre-load the image, then swap it in (prevents a "broken image" flash)
+    function applyCover(el, url) {
+      const img = new Image();
+      img.onload = () => {
+        el.style.backgroundImage = 'url(' + url + ')';
+        el.textContent = '';
+        el.classList.add('has-cover');
+        el.classList.remove('loading');
+      };
+      img.onerror = () => { el.classList.remove('loading'); };
+      img.src = url;
+    }
+
+    // ===== RENDER FUNCTIONS =====
+    function renderCategoryPills() {
+      const row = document.getElementById('categoryRow');
+      // Find which categories exist in the current age group
+      const cats = new Set();
+      books.filter(b => b.g === currentAge).forEach(b => cats.add(b.c));
+
+      let html = `<button class="cat-pill ${currentCategory==='all'?'active':''}" data-cat="all">${t('cat.all')}</button>`;
+      Array.from(cats).sort().forEach(c => {
+        html += `<button class="cat-pill ${currentCategory===c?'active':''}" data-cat="${c}">${getCatLabel(c)}</button>`;
+      });
+      row.innerHTML = html;
+
+      row.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          currentCategory = pill.dataset.cat;
+          renderCategoryPills();
+          renderBooks();
+        });
+      });
+    }
+
+    function renderBooks() {
+      // Filter by search OR by age + category
+      let filtered;
+      const q = currentSearch.trim().toLowerCase();
+
+      if (q) {
+        // When searching, look across ALL books, match title or author
+        filtered = books.filter(b => {
+          const titleMatch = b.s.toLowerCase().includes(q) || b.e.toLowerCase().includes(q);
+          const authorMatch = b.a.toLowerCase().includes(q);
+          return titleMatch || authorMatch;
+        });
+      } else {
+        // No search: filter by age group + category
+        filtered = books.filter(b => b.g === currentAge);
+        if (currentCategory !== 'all') {
+          filtered = filtered.filter(b => b.c === currentCategory);
+        }
+      }
+
+      // Update count label
+      const countEl = document.getElementById('resultsCount');
+      if (q) {
+        countEl.innerHTML = t('results.found').replace('{n}', `<span>${filtered.length}</span>`).replace('{q}', q);
+      } else {
+        countEl.innerHTML = t('results.showing').replace('{n}', `<span>${filtered.length}</span>`);
+      }
+
+      // Render the grid
+      const grid = document.getElementById('bookGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>${t('results.none')}</h3><p>${t('results.tryAgain')}</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const style = categoryStyle[b.c];
+        const topRank = getTopRank(b.i);
+        const ribbonHtml = topRank
+          ? `<div class="top10-ribbon" title="${t('top10.ribbonTitle').replace('{n}', topRank)}">
+               <span class="top10-ribbon-rank">#${topRank}</span>
+               <span class="top10-ribbon-label">${t('top10.ribbonShort')}</span>
+             </div>`
+          : '';
+        return `
+          <div class="book-card" data-id="${b.i}">
+            <div class="book-cover loading" style="background-color:${style.bg};color:${style.tx}">
+              ${ribbonHtml}
+              <div class="cover-fallback">
+                <div class="cover-ornament-top">· · ·</div>
+                <div class="cover-middle">
+                  <div class="cover-title">${getTitle(b)}</div>
+                  <div class="cover-line"></div>
+                  <div class="cover-author">${b.a}</div>
+                </div>
+                <div class="cover-ornament-bottom">· · ·</div>
+              </div>
+            </div>
+            <div class="book-title">${getTitle(b)}</div>
+            <div class="book-author">${b.a}</div>
+            <div class="book-price">${b.p} kr</div>
+          </div>
+        `;
+      }).join('');
+
+      // Wire up click handlers + start loading real covers from Open Library
+      grid.querySelectorAll('.book-card').forEach(card => {
+        const id = parseInt(card.dataset.id);
+        const book = filtered.find(b => b.i === id);
+        const coverEl = card.querySelector('.book-cover');
+        loadCover(book, coverEl);
+        card.addEventListener('click', () => openModal(id));
+      });
+    }
+
+    // ===== MODAL =====
+    function openModal(id) {
+      const b = books.find(book => book.i === id);
+      if (!b) return;
+      currentModalBookId = id;
+      const style = categoryStyle[b.c];
+
+      // Reset the modal cover to its "fallback" designed state, then try to load the real cover
+      const modalCover = document.getElementById('modalCover');
+      modalCover.classList.remove('has-cover');
+      modalCover.style.backgroundImage = '';
+      modalCover.style.backgroundColor = style.bg;
+      modalCover.style.color = style.tx;
+      modalCover.innerHTML =
+        '<div class="cover-fallback">' +
+          '<div class="cover-ornament-top" style="font-size:13px;letter-spacing:6px">· · ·</div>' +
+          '<div class="cover-middle">' +
+            '<div class="cover-title" style="font-size:16px">' + getTitle(b) + '</div>' +
+            '<div class="cover-line" style="width:32px;margin:8px auto"></div>' +
+            '<div class="cover-author" style="font-size:12px">' + b.a + '</div>' +
+          '</div>' +
+          '<div class="cover-ornament-bottom" style="font-size:13px;letter-spacing:6px">· · ·</div>' +
+        '</div>';
+      loadCover(b, modalCover);
+
+      document.getElementById('modalTitle').textContent = getTitle(b);
+      document.getElementById('modalAuthor').textContent = b.a;
+      document.getElementById('modalPrice').textContent = b.p + ' kr';
+
+      // Build description from category + a generic blurb
+      const descSv = `En av de mest älskade böckerna i kategorin ${getCatLabel(b.c)}. Skriven av ${b.a}, är denna bok en perfekt val för alla som älskar bra historier.`;
+      const descEn = `One of the most beloved books in the ${getCatLabel(b.c)} category. Written by ${b.a}, this is a perfect pick for anyone who loves a great story.`;
+      document.getElementById('modalDesc').textContent = currentLang === 'sv' ? descSv : descEn;
+
+      const meta = document.getElementById('modalMeta');
+      const ageMap = { t: t('age.teens'), a: t('age.adults'), s: t('age.seniors') };
+      const topRank = getTopRank(b.i);
+      const top10Pill = topRank
+        ? `<div class="top10-modal-pill" title="${t('top10.ribbonTitle').replace('{n}', topRank)}">
+             &#11088; #${topRank} ${t('top10.modalLabel')}
+           </div>`
+        : '';
+      meta.innerHTML = top10Pill +
+        `<div><span class="modal-tag">${getCatLabel(b.c)}</span><span class="modal-tag">${ageMap[b.g]}</span></div>`;
+
+      // Default the language picker to whichever language the user is browsing in.
+      setModalLangSelection(currentLang);
+
+      document.getElementById('modal').classList.add('open');
+    }
+
+    // ----- Modal language picker -----
+    // The picker has two buttons (data-lang="sv" and data-lang="en"). Clicking
+    // either marks it selected. We read this selection when the user clicks
+    // "Add to cart" so the cart line remembers which edition was chosen.
+    function setModalLangSelection(lang) {
+      document.querySelectorAll('#modalLangPicker .lang-option-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.lang === lang);
+      });
+    }
+    function getModalLangSelection() {
+      const sel = document.querySelector('#modalLangPicker .lang-option-card.selected');
+      return sel ? sel.dataset.lang : currentLang;
+    }
+    document.querySelectorAll('#modalLangPicker .lang-option-card').forEach(card => {
+      card.addEventListener('click', () => setModalLangSelection(card.dataset.lang));
+    });
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+    document.getElementById('addCartBtn').addEventListener('click', () => {
+      if (currentModalBookId !== null) {
+        const lang = getModalLangSelection();
+        addToCart(currentModalBookId, lang);
+        const langLabel = lang === 'sv' ? 'Svenska' : 'English';
+        showToast(t('modal.added') + ' (' + langLabel + ')');
+        closeModal();
+      }
+    });
+
+    // ===== CART =====
+    // Cart is just an object mapping book id → quantity, persisted to localStorage
+    // so it survives page reloads.
+
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem('nordblad_cart');
+        if (saved) cart = JSON.parse(saved);
+      } catch(e) {}
+      // Convert any old plain-bookId keys to the new "bookId_lang" format.
+      migrateLegacyCart();
+    }
+
+    function saveCart() {
+      try { localStorage.setItem('nordblad_cart', JSON.stringify(cart)); } catch(e) {}
+    }
+
+    // ----- Cart keys now encode (bookId, language) so the same book can be
+    // ordered in two editions in one cart. Format: "<bookId>_<lang>", e.g. "1_sv".
+    function cartKey(bookId, lang) { return bookId + '_' + lang; }
+    function parseCartKey(key) {
+      const idx = key.indexOf('_');
+      if (idx === -1) {
+        // Legacy key (old carts before the language feature): treat as Swedish.
+        return { id: parseInt(key), lang: 'sv' };
+      }
+      return { id: parseInt(key.slice(0, idx)), lang: key.slice(idx + 1) };
+    }
+    // Migrate any legacy keys (plain bookIds) in the loaded cart to composite form.
+    function migrateLegacyCart() {
+      const newCart = {};
+      Object.keys(cart).forEach(k => {
+        if (k.indexOf('_') === -1) {
+          newCart[k + '_sv'] = cart[k];
+        } else {
+          newCart[k] = cart[k];
+        }
+      });
+      cart = newCart;
+    }
+
+    function addToCart(bookId, lang) {
+      const key = cartKey(bookId, lang || currentLang);
+      cart[key] = (cart[key] || 0) + 1;
+      saveCart();
+      renderCart();
+      updateCartBadge(true);
+    }
+
+    function changeQty(key, delta) {
+      const newQty = (cart[key] || 0) + delta;
+      if (newQty <= 0) delete cart[key];
+      else cart[key] = newQty;
+      saveCart();
+      renderCart();
+      updateCartBadge();
+    }
+
+    function removeFromCart(key) {
+      delete cart[key];
+      saveCart();
+      renderCart();
+      updateCartBadge();
+    }
+
+    function getCartCount() {
+      return Object.values(cart).reduce((s, q) => s + q, 0);
+    }
+
+    function getCartSubtotal() {
+      return Object.entries(cart).reduce((s, [key, q]) => {
+        const { id } = parseCartKey(key);
+        const b = books.find(book => book.i === id);
+        return b ? s + b.p * q : s;
+      }, 0);
+    }
+
+    // Build a small badge showing which language a cart line is in.
+    function langBadgeHtml(lang) {
+      const cls = lang === 'sv' ? 'lang-sv' : 'lang-en';
+      const flagCls = lang === 'sv' ? 'flag-se' : 'flag-gb';
+      const label = lang === 'sv' ? 'SV' : 'EN';
+      return '<span class="lang-badge ' + cls + '"><span class="flag ' + flagCls + '"></span>' + label + '</span>';
+    }
+    // Get the right title for a specific edition (regardless of UI language).
+    function getTitleForLang(book, lang) { return lang === 'sv' ? book.s : book.e; }
+
+    function updateCartBadge(pulse) {
+      const count = getCartCount();
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = count;
+      badge.classList.toggle('show', count > 0);
+      if (pulse) {
+        badge.classList.remove('pulse');
+        void badge.offsetWidth; // force reflow so animation restarts
+        badge.classList.add('pulse');
+      }
+    }
+
+    function renderCart() {
+      const itemsEl = document.getElementById('cartItems');
+      const footerEl = document.getElementById('cartFooter');
+      const keys = Object.keys(cart);
+
+      if (keys.length === 0) {
+        itemsEl.innerHTML =
+          '<div class="cart-empty">' +
+            '<div class="cart-empty-icon">📚</div>' +
+            '<h3>' + t('cart.empty') + '</h3>' +
+            '<p>' + t('cart.emptyHint') + '</p>' +
+          '</div>';
+        footerEl.innerHTML = '';
+        return;
+      }
+
+      itemsEl.innerHTML = keys.map(key => {
+        const { id, lang } = parseCartKey(key);
+        const b = books.find(book => book.i === id);
+        if (!b) return '';
+        const qty = cart[key];
+        const style = categoryStyle[b.c];
+        const editionTitle = getTitleForLang(b, lang);
+        return `
+          <div class="cart-item">
+            <div class="cart-item-cover" data-book-id="${b.i}" style="background-color: ${style.bg}"></div>
+            <div class="cart-item-info">
+              <div class="cart-item-title">${editionTitle}${langBadgeHtml(lang)}</div>
+              <div class="cart-item-author">${b.a}</div>
+              <div class="cart-item-price">${b.p * qty} kr</div>
+              <div class="qty-row">
+                <button class="qty-btn" data-action="dec" data-key="${key}">−</button>
+                <span class="qty-display">${qty}</span>
+                <button class="qty-btn" data-action="inc" data-key="${key}">+</button>
+                <button class="cart-remove" data-key="${key}">${t('cart.remove')}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Load real covers for cart thumbnails too
+      itemsEl.querySelectorAll('.cart-item-cover').forEach(el => {
+        const b = books.find(book => book.i === parseInt(el.dataset.bookId));
+        if (b) loadCover(b, el);
+      });
+
+      // Wire up quantity buttons and remove buttons (keys identify book+language)
+      itemsEl.querySelectorAll('[data-action="inc"]').forEach(btn => {
+        btn.addEventListener('click', () => changeQty(btn.dataset.key, 1));
+      });
+      itemsEl.querySelectorAll('[data-action="dec"]').forEach(btn => {
+        btn.addEventListener('click', () => changeQty(btn.dataset.key, -1));
+      });
+      itemsEl.querySelectorAll('.cart-remove').forEach(btn => {
+        btn.addEventListener('click', () => removeFromCart(btn.dataset.key));
+      });
+
+      // Render the footer (totals + checkout)
+      const subtotal = getCartSubtotal();
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+      const total = subtotal + shipping;
+      const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+
+      let footerHtml = '';
+      if (subtotal < FREE_SHIPPING_THRESHOLD) {
+        footerHtml += '<div class="free-shipping-hint">' +
+          t('cart.freeHint').replace('{n}', remaining) + '</div>';
+      }
+      footerHtml +=
+        '<div class="cart-summary-row"><span>' + t('cart.subtotal') + '</span><span>' + subtotal + ' kr</span></div>' +
+        '<div class="cart-summary-row"><span>' + t('cart.shipping') + '</span><span>' +
+          (shipping === 0 ? '<span class="free">' + t('cart.free') + '</span>' : shipping + ' kr') +
+        '</span></div>' +
+        '<div class="cart-summary-row total"><span>' + t('cart.total') + '</span><span>' + total + ' kr</span></div>' +
+        '<button class="checkout-btn" id="goToCheckoutBtn">' + t('cart.checkout') + '</button>';
+      footerEl.innerHTML = footerHtml;
+
+      const goBtn = document.getElementById('goToCheckoutBtn');
+      if (goBtn) goBtn.addEventListener('click', () => {
+        closeCart();
+        showCheckout();
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartPanel').classList.add('open');
+      document.getElementById('cartBackdrop').classList.add('open');
+      renderCart();
+    }
+
+    function closeCart() {
+      document.getElementById('cartPanel').classList.remove('open');
+      document.getElementById('cartBackdrop').classList.remove('open');
+    }
+
+    // Wire up the cart icon, close button, and backdrop
+    document.getElementById('cartWrap').addEventListener('click', openCart);
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+    // ===== CHECKOUT =====
+    // The checkout is implemented as a different "view" on the same page.
+    // We swap views by adding/removing a class on <body>, which our CSS uses to
+    // hide the catalog and show the checkout instead.
+
+    function showCheckout() {
+      if (getCartCount() === 0) return; // Don't go to checkout with empty cart
+      document.body.classList.remove('view-confirmation');
+      document.body.classList.add('view-checkout');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderOrderSummary();
+    }
+
+    function showCatalog() {
+      document.body.classList.remove('view-checkout');
+      document.body.classList.remove('view-confirmation');
+      document.body.classList.remove('view-account');
+      document.body.classList.remove('view-top10');
+      document.body.classList.remove('view-privacy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showConfirmation(orderData) {
+      document.body.classList.remove('view-checkout');
+      document.body.classList.add('view-confirmation');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('confOrderNum').textContent = orderData.orderNum;
+      document.getElementById('confShip').textContent =
+        orderData.name + ', ' + orderData.street + ', ' + orderData.postal + ' ' + orderData.city;
+      document.getElementById('confDelivery').textContent = orderData.delivery;
+      document.getElementById('confPayment').textContent = orderData.paymentLabel;
+      document.getElementById('confTotal').textContent = orderData.total + ' kr';
+    }
+
+    function renderOrderSummary() {
+      const keys = Object.keys(cart);
+      const itemsHtml = keys.map(key => {
+        const { id, lang } = parseCartKey(key);
+        const b = books.find(book => book.i === id);
+        if (!b) return '';
+        const qty = cart[key];
+        const style = categoryStyle[b.c];
+        const editionTitle = getTitleForLang(b, lang);
+        return `
+          <div class="summary-item">
+            <div class="summary-cover" data-book-id="${b.i}" style="background-color:${style.bg}"></div>
+            <div class="summary-info">
+              <div class="summary-title">${editionTitle}${langBadgeHtml(lang)}</div>
+              <div class="summary-qty">${qty} × ${b.p} kr</div>
+            </div>
+            <div class="summary-price">${b.p * qty} kr</div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('orderItems').innerHTML = itemsHtml;
+
+      // Load covers for the summary thumbnails too
+      document.getElementById('orderItems').querySelectorAll('.summary-cover').forEach(el => {
+        const b = books.find(book => book.i === parseInt(el.dataset.bookId));
+        if (b) loadCover(b, el);
+      });
+
+      // Totals
+      const subtotal = getCartSubtotal();
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+      const total = subtotal + shipping;
+      document.getElementById('orderTotals').innerHTML =
+        '<div class="cart-summary-row" style="margin-top:14px"><span>' + t('cart.subtotal') + '</span><span>' + subtotal + ' kr</span></div>' +
+        '<div class="cart-summary-row"><span>' + t('cart.shipping') + '</span><span>' +
+          (shipping === 0 ? '<span class="free">' + t('cart.free') + '</span>' : shipping + ' kr') +
+        '</span></div>' +
+        '<div class="cart-summary-row total"><span>' + t('cart.total') + '</span><span>' + total + ' kr</span></div>';
+    }
+
+    // Highlight the selected payment option visually
+    document.querySelectorAll('.payment-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+
+    // Back to shop
+    document.getElementById('backFromCheckout').addEventListener('click', showCatalog);
+    document.getElementById('continueBtn').addEventListener('click', showCatalog);
+
+    // Form validation + place order
+    function validateCheckoutForm() {
+      const form = document.getElementById('checkoutForm');
+      const required = ['email', 'name', 'street', 'postal', 'city'];
+      let valid = true;
+
+      required.forEach(fieldName => {
+        const input = form.querySelector('[name=' + fieldName + ']');
+        input.classList.remove('error');
+        if (!input.value.trim()) {
+          input.classList.add('error');
+          valid = false;
+        }
+      });
+
+      // Email check
+      const emailInput = form.querySelector('[name=email]');
+      if (emailInput.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
+        emailInput.classList.add('error');
+        showToast(t('checkout.invalidEmail'));
+        return false;
+      }
+
+      // Swedish postal code check (5 digits, optional space)
+      const postalInput = form.querySelector('[name=postal]');
+      if (postalInput.value && !/^\d{3}\s?\d{2}$/.test(postalInput.value.trim())) {
+        postalInput.classList.add('error');
+        showToast(t('checkout.invalidPostal'));
+        return false;
+      }
+
+      if (!valid) {
+        showToast(t('checkout.fillFields'));
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      if (!validateCheckoutForm()) return;
+
+      const form = document.getElementById('checkoutForm');
+      const subtotal = getCartSubtotal();
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+      const total = subtotal + shipping;
+
+      // Generate a fake order number
+      const orderNum = 'NB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+
+      // Estimated delivery: 3-5 business days from now
+      const deliveryDate = new Date();
+      deliveryDate.setDate(deliveryDate.getDate() + 4);
+      const dateOpts = { day: 'numeric', month: 'long' };
+      const deliveryStr = deliveryDate.toLocaleDateString(currentLang === 'sv' ? 'sv-SE' : 'en-GB', dateOpts);
+
+      // Get payment label
+      const paymentVal = form.querySelector('[name=payment]:checked').value;
+      const paymentLabels = { klarna: 'Klarna', swish: 'Swish', card: t('checkout.card') };
+
+      const orderData = {
+        orderNum: orderNum,
+        name: form.querySelector('[name=name]').value,
+        street: form.querySelector('[name=street]').value,
+        postal: form.querySelector('[name=postal]').value,
+        city: form.querySelector('[name=city]').value,
+        delivery: deliveryStr,
+        paymentLabel: paymentLabels[paymentVal],
+        total: total
+      };
+
+      // Order placed! Clear the cart and show confirmation
+      cart = {};
+      saveCart();
+      updateCartBadge();
+      form.reset();
+      // Reset payment selection to Klarna visually
+      document.querySelectorAll('.payment-option').forEach((o, i) => o.classList.toggle('selected', i === 0));
+      form.querySelector('[name=payment][value=klarna]').checked = true;
+
+      showConfirmation(orderData);
+    });
+
+    // ===== TOAST =====
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // ===== AGE TABS =====
+    document.querySelectorAll('.age-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.age-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentAge = tab.dataset.age;
+        currentCategory = 'all';
+        currentSearch = '';
+        document.getElementById('searchInput').value = '';
+        renderCategoryPills();
+        renderBooks();
+      });
+    });
+
+    // ===== SEARCH =====
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderBooks();
+    });
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      currentSearch = searchInput.value;
+      renderBooks();
+    });
+
+    // ===== LANGUAGE TOGGLE =====
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) el.placeholder = translations[lang][key];
+      });
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+      });
+      renderCategoryPills();
+      renderBooks();
+      renderCart();
+      if (typeof renderAccountUI === 'function') renderAccountUI();
+      if (document.body.classList.contains('view-account')) renderAccountView();
+      if (document.body.classList.contains('view-top10') && typeof renderTop10 === 'function') renderTop10();
+    }
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      opt.addEventListener('click', () => setLanguage(opt.dataset.lang));
+    });
+
+    // ===== CUSTOMER ACCOUNTS =====
+    // Accounts are stored entirely in the browser (localStorage). That means:
+    //  - Passwords never leave the user's computer.
+    //  - But: no real security. This is a learning demo, not a real system.
+    // Data shape in localStorage under "nordblad_users":
+    //   { "alice@example.com": { name, email, password, street, postal, city, phone, orders: [...] } }
+    // Current user kept under "nordblad_current_user" (just the email).
+
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem('nordblad_users') || '{}'); }
+      catch (e) { return {}; }
+    }
+    function saveUsers(u) {
+      try { localStorage.setItem('nordblad_users', JSON.stringify(u)); } catch (e) {}
+    }
+    function getCurrentUser() {
+      const email = localStorage.getItem('nordblad_current_user');
+      if (!email) return null;
+      const users = loadUsers();
+      return users[email] || null;
+    }
+    function setCurrentUser(email) {
+      if (email) localStorage.setItem('nordblad_current_user', email);
+      else localStorage.removeItem('nordblad_current_user');
+    }
+    function updateUser(email, patch) {
+      const users = loadUsers();
+      if (!users[email]) return;
+      users[email] = Object.assign({}, users[email], patch);
+      saveUsers(users);
+    }
+
+    // ----- Auth modal open/close + tab switching -----
+    function openAuthModal(tab) {
+      document.getElementById('authBackdrop').classList.add('open');
+      switchAuthTab(tab || 'signin');
+      // Clear errors and inputs
+      document.getElementById('signinError').textContent = '';
+      document.getElementById('signupError').textContent = '';
+    }
+    function closeAuthModal() {
+      document.getElementById('authBackdrop').classList.remove('open');
+    }
+    function switchAuthTab(name) {
+      document.querySelectorAll('.auth-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.authTab === name);
+      });
+      document.getElementById('signinForm').classList.toggle('active', name === 'signin');
+      document.getElementById('signupForm').classList.toggle('active', name === 'signup');
+    }
+
+    document.getElementById('authClose').addEventListener('click', closeAuthModal);
+    document.getElementById('authBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'authBackdrop') closeAuthModal();
+    });
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchAuthTab(tab.dataset.authTab));
+    });
+
+    // ----- Sign up -----
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const name = form.querySelector('[name=name]').value.trim();
+      const email = form.querySelector('[name=email]').value.trim().toLowerCase();
+      const password = form.querySelector('[name=password]').value;
+      const errEl = document.getElementById('signupError');
+      errEl.textContent = '';
+
+      if (!name || !email || !password) {
+        errEl.textContent = t('auth.errEmpty');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = t('auth.errEmail');
+        return;
+      }
+      if (password.length < 6) {
+        errEl.textContent = t('auth.errPwShort');
+        return;
+      }
+
+      const users = loadUsers();
+      if (users[email]) {
+        errEl.textContent = t('auth.errExists');
+        return;
+      }
+      users[email] = {
+        name: name,
+        email: email,
+        password: password,
+        street: '', postal: '', city: '', phone: '',
+        orders: []
+      };
+      saveUsers(users);
+      setCurrentUser(email);
+      form.reset();
+      closeAuthModal();
+      renderAccountUI();
+      showToast(t('auth.successSignup').replace('{n}', name));
+    });
+
+    // ----- Sign in -----
+    document.getElementById('signinForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const email = form.querySelector('[name=email]').value.trim().toLowerCase();
+      const password = form.querySelector('[name=password]').value;
+      const errEl = document.getElementById('signinError');
+      errEl.textContent = '';
+
+      if (!email || !password) {
+        errEl.textContent = t('auth.errEmpty');
+        return;
+      }
+      const users = loadUsers();
+      const user = users[email];
+      if (!user) {
+        errEl.textContent = t('auth.errNotFound');
+        return;
+      }
+      if (user.password !== password) {
+        errEl.textContent = t('auth.errBadPw');
+        return;
+      }
+      setCurrentUser(email);
+      form.reset();
+      closeAuthModal();
+      renderAccountUI();
+      showToast(t('auth.successSignin').replace('{n}', user.name));
+    });
+
+    // ----- Sign out -----
+    function signOut() {
+      setCurrentUser(null);
+      closeAccountMenu();
+      // If on the account page, go back to catalog
+      if (document.body.classList.contains('view-account')) showCatalog();
+      renderAccountUI();
+    }
+
+    // ----- Account button + dropdown -----
+    function renderAccountUI() {
+      const user = getCurrentUser();
+      const label = document.getElementById('accountBtnLabel');
+      const menu = document.getElementById('accountMenu');
+
+      if (!user) {
+        // Logged out
+        label.textContent = t('nav.signin');
+        menu.innerHTML = '';
+      } else {
+        // Show first name in the button
+        const firstName = user.name.split(' ')[0] || user.name;
+        label.textContent = firstName;
+        menu.innerHTML =
+          '<div class="menu-greeting">' + t('menu.greeting') + ', ' + user.name + '</div>' +
+          '<button data-act="account">' + t('menu.myAccount') + '</button>' +
+          '<button data-act="orders">' + t('menu.myOrders') + '</button>' +
+          '<div class="menu-divider"></div>' +
+          '<button data-act="signout">' + t('menu.signout') + '</button>';
+        menu.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.act;
+            closeAccountMenu();
+            if (act === 'account' || act === 'orders') showAccountView();
+            else if (act === 'signout') signOut();
+          });
+        });
+      }
+    }
+
+    function openAccountMenu() { document.getElementById('accountMenu').classList.add('open'); }
+    function closeAccountMenu() { document.getElementById('accountMenu').classList.remove('open'); }
+    function toggleAccountMenu() {
+      const menu = document.getElementById('accountMenu');
+      if (menu.classList.contains('open')) closeAccountMenu();
+      else openAccountMenu();
+    }
+
+    document.getElementById('accountBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal('signin');
+      } else {
+        toggleAccountMenu();
+      }
+    });
+    // Click elsewhere closes the dropdown
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('accountMenuWrap');
+      if (!wrap.contains(e.target)) closeAccountMenu();
+    });
+
+    // ----- Account view (My account page) -----
+    function showAccountView() {
+      const user = getCurrentUser();
+      if (!user) { openAuthModal('signin'); return; }
+      document.body.classList.remove('view-checkout');
+      document.body.classList.remove('view-confirmation');
+      document.body.classList.add('view-account');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAccountView();
+    }
+
+    function renderAccountView() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const form = document.getElementById('profileForm');
+      form.querySelector('[name=name]').value = user.name || '';
+      form.querySelector('[name=email]').value = user.email || '';
+      form.querySelector('[name=street]').value = user.street || '';
+      form.querySelector('[name=postal]').value = user.postal || '';
+      form.querySelector('[name=city]').value = user.city || '';
+      form.querySelector('[name=phone]').value = user.phone || '';
+
+      // Orders list
+      const ordersList = document.getElementById('ordersList');
+      const orders = (user.orders || []).slice().reverse(); // newest first
+      if (orders.length === 0) {
+        ordersList.innerHTML = '<div class="orders-empty">' + t('account.noOrders') + '</div>';
+        return;
+      }
+      ordersList.innerHTML = orders.map(o => {
+        const dateStr = new Date(o.placedAt).toLocaleDateString(
+          currentLang === 'sv' ? 'sv-SE' : 'en-GB',
+          { day: 'numeric', month: 'long', year: 'numeric' }
+        );
+        const linesHtml = (o.items || []).map(it => {
+          // Show the title in the EDITION it was actually ordered in (if we
+          // have it from the new format), otherwise fall back to the legacy
+          // single-title field. Add a language badge so the customer can see
+          // which edition was shipped.
+          const b = books.find(bk => bk.i === it.id);
+          let title;
+          if (it.lang) {
+            title = (it.lang === 'sv') ? (it.titleSv || (b && b.s) || it.title)
+                                       : (it.titleEn || (b && b.e) || it.title);
+          } else {
+            // Pre-language-feature orders: just show the localized title now
+            title = b ? getTitle(b) : it.title;
+          }
+          const badge = it.lang ? langBadgeHtml(it.lang) : '';
+          return '<div class="order-line"><span>' + it.qty + ' × ' + title + badge + '</span><span>' + (it.price * it.qty) + ' kr</span></div>';
+        }).join('');
+        return (
+          '<div class="order-card">' +
+            '<div class="order-card-head">' +
+              '<div>' +
+                '<div class="order-card-num">' + o.orderNum + '</div>' +
+                '<div class="order-card-date">' + t('account.orderDate') + ' ' + dateStr + '</div>' +
+              '</div>' +
+              '<span class="order-card-status">' + t('account.orderStatus') + '</span>' +
+            '</div>' +
+            '<div class="order-card-items">' + linesHtml + '</div>' +
+            '<div class="order-card-foot">' +
+              '<span>' + t('account.orderTotal') + '</span>' +
+              '<span class="order-card-total">' + o.total + ' kr</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    document.getElementById('backFromAccount').addEventListener('click', showCatalog);
+
+    // ----- Save profile changes -----
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const form = e.currentTarget;
+      updateUser(user.email, {
+        name: form.querySelector('[name=name]').value.trim(),
+        street: form.querySelector('[name=street]').value.trim(),
+        postal: form.querySelector('[name=postal]').value.trim(),
+        city: form.querySelector('[name=city]').value.trim(),
+        phone: form.querySelector('[name=phone]').value.trim()
+      });
+      const btn = document.getElementById('profileSaveBtn');
+      const originalText = t('account.save');
+      btn.textContent = t('account.saved');
+      btn.classList.add('saved');
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove('saved');
+      }, 1500);
+      // Update the account button (name might have changed)
+      renderAccountUI();
+    });
+
+    // ----- Pre-fill checkout for logged-in users -----
+    function prefillCheckoutForm() {
+      const user = getCurrentUser();
+      if (!user) return;
+      const form = document.getElementById('checkoutForm');
+      const fields = ['email', 'name', 'street', 'postal', 'city', 'phone'];
+      fields.forEach(f => {
+        const el = form.querySelector('[name=' + f + ']');
+        if (el && !el.value && user[f]) el.value = user[f];
+      });
+    }
+    // Override showCheckout so it also pre-fills
+    const _origShowCheckout = showCheckout;
+    showCheckout = function() {
+      _origShowCheckout();
+      prefillCheckoutForm();
+    };
+
+    // ----- Save the order to the user's account when they check out -----
+    // We hook into the existing place-order flow by listening on the same button.
+    // We attach AFTER the original handler so it runs second; the original
+    // already collected order data and showed confirmation.
+    function saveOrderToCurrentUser(orderData, items, total) {
+      const user = getCurrentUser();
+      if (!user) return; // Guest checkout — nothing to save
+      const users = loadUsers();
+      const u = users[user.email];
+      if (!u) return;
+      u.orders = u.orders || [];
+      u.orders.push({
+        orderNum: orderData.orderNum,
+        placedAt: Date.now(),
+        items: items,
+        total: total,
+        delivery: orderData.delivery,
+        payment: orderData.paymentLabel,
+        ship: { name: orderData.name, street: orderData.street, postal: orderData.postal, city: orderData.city }
+      });
+      // Also update saved address if it was changed during checkout
+      const form = document.getElementById('checkoutForm');
+      const newStreet = form.querySelector('[name=street]').value.trim();
+      const newPostal = form.querySelector('[name=postal]').value.trim();
+      const newCity = form.querySelector('[name=city]').value.trim();
+      const newPhone = form.querySelector('[name=phone]').value.trim();
+      if (newStreet) u.street = newStreet;
+      if (newPostal) u.postal = newPostal;
+      if (newCity) u.city = newCity;
+      if (newPhone) u.phone = newPhone;
+      saveUsers(users);
+    }
+
+    // Hook into place-order: we need to capture items BEFORE the cart is cleared.
+    // The cleanest way is to wrap the placeOrderBtn click in a capture-phase
+    // listener that snapshots the cart, then a normal listener that, after the
+    // original handler runs (and cart is cleared), saves the order.
+    let _pendingOrderSnapshot = null;
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      // Snapshot the cart contents BEFORE the original handler clears it.
+      // (Original handler is also a click listener; listeners on the same
+      // element run in registration order.)
+      const keys = Object.keys(cart);
+      _pendingOrderSnapshot = keys.map(key => {
+        const { id, lang } = parseCartKey(key);
+        const b = books.find(book => book.i === id);
+        return {
+          id: id,
+          lang: lang,
+          // Store both titles so the order line can be shown in either language later
+          titleSv: b ? b.s : 'Unknown',
+          titleEn: b ? b.e : 'Unknown',
+          // Also keep `title` for backward compatibility with the field we used before
+          title: b ? (lang === 'sv' ? b.s : b.e) : 'Unknown',
+          price: b ? b.p : 0,
+          qty: cart[key]
+        };
+      });
+    }, true); // capture phase = runs first
+
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      // This runs AFTER the original handler. If validation failed, the original
+      // returned early and the confirmation view won't be shown, so check that.
+      if (!document.body.classList.contains('view-confirmation')) {
+        _pendingOrderSnapshot = null;
+        return;
+      }
+      if (!_pendingOrderSnapshot) return;
+      const items = _pendingOrderSnapshot;
+      const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST;
+      const total = subtotal + shipping;
+      const orderData = {
+        orderNum: document.getElementById('confOrderNum').textContent,
+        name: document.getElementById('confShip').textContent.split(',')[0].trim(),
+        street: '', postal: '', city: '', // filled below from the form snapshot
+        delivery: document.getElementById('confDelivery').textContent,
+        paymentLabel: document.getElementById('confPayment').textContent
+      };
+      // Parse ship address from confShip ("Name, Street, Postal City")
+      const shipParts = document.getElementById('confShip').textContent.split(',').map(s => s.trim());
+      if (shipParts.length >= 3) {
+        orderData.street = shipParts[1];
+        const last = shipParts[2].split(' ');
+        orderData.postal = last.slice(0, 2).join(' ');
+        orderData.city = last.slice(2).join(' ');
+      }
+      saveOrderToCurrentUser(orderData, items, total);
+      _pendingOrderSnapshot = null;
+    });
+
+    // ===== TOP 10 MOST READ BOOKS =====
+    // Builds the Top 10 view using the topBooks data array. Covers are loaded
+    // from Open Library by ISBN (very reliable for these famous titles); we
+    // also keep a Penguin Classics-style fallback if the network is unavailable.
+
+    function formatSold(n, lang) {
+      // 500000000 -> "500 miljoner" / "500 million"
+      const m = Math.round(n / 1000000);
+      const unit = (lang === 'sv') ? 'miljoner' : 'million';
+      // Swedish uses non-breaking space; English uses regular space
+      return m + ' ' + unit;
+    }
+
+    function renderTop10() {
+      const listEl = document.getElementById('top10List');
+      if (!listEl) return;
+      listEl.innerHTML = topBooks.map(b => {
+        const title = currentLang === 'sv' ? b.sv : b.en;
+        const podiumClass = b.rank <= 3 ? ' podium-' + b.rank : '';
+        return (
+          '<div class="top10-item' + podiumClass + '" data-rank="' + b.rank + '">' +
+            '<div class="top10-rank">' + b.rank + '</div>' +
+            '<div class="top10-cover" data-isbn="' + b.isbn + '" style="background-color:' + b.color + '">' +
+              '<div class="cover-fallback">' +
+                '<div class="cover-title">' + title + '</div>' +
+                '<div class="cover-line"></div>' +
+                '<div class="cover-author">' + b.author + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="top10-info">' +
+              '<div class="top10-title">' + title + '</div>' +
+              '<div class="top10-author">' + b.author + '</div>' +
+              '<span class="top10-year">' + b.year + '</span>' +
+            '</div>' +
+            '<div class="top10-stat">' +
+              '<div class="top10-stat-num">' + formatSold(b.sold, currentLang) + '</div>' +
+              '<div class="top10-stat-label">' + t('top10.readers') + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      // Load real cover images via Open Library by ISBN.
+      // If the image loads successfully, hide the fallback.
+      listEl.querySelectorAll('.top10-cover').forEach(el => {
+        const isbn = el.dataset.isbn;
+        if (!isbn) return;
+        const url = 'https://covers.openlibrary.org/b/isbn/' + isbn + '-L.jpg';
+        const img = new Image();
+        img.onload = () => {
+          // Open Library returns a tiny placeholder when no cover exists.
+          // Real covers are wider than ~50px.
+          if (img.naturalWidth > 50) {
+            el.style.backgroundImage = 'url("' + url + '")';
+            const fallback = el.querySelector('.cover-fallback');
+            if (fallback) fallback.style.display = 'none';
+          }
+        };
+        img.src = url;
+      });
+    }
+
+    function showTop10() {
+      document.body.classList.remove('view-checkout');
+      document.body.classList.remove('view-confirmation');
+      document.body.classList.remove('view-account');
+      document.body.classList.add('view-top10');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderTop10();
+    }
+
+    document.getElementById('navTop10').addEventListener('click', showTop10);
+    document.getElementById('navBrowse').addEventListener('click', showCatalog);
+    document.getElementById('backFromTop10').addEventListener('click', showCatalog);
+
+    // ===== PRIVACY & COOKIE CONSENT =====
+    // Why we need this: Sweden is in the EU, and the EU's GDPR + ePrivacy
+    // rules require websites to tell visitors what they store on their
+    // device and get their consent. Even though Nordblad keeps everything
+    // in localStorage (nothing is sent to a server), regulators treat
+    // localStorage the same as cookies for consent purposes.
+    //
+    // We support two consent levels:
+    //   'all'       — everything works (cart, accounts, cover cache, language)
+    //   'necessary' — only cart and language preference (no account signup,
+    //                 no order history saving, no cover-URL cache)
+    //
+    // The current choice is stored under "nordblad_consent". If it's missing,
+    // we show the banner. Users can change their mind any time via the
+    // footer ("Manage consent" / "Hantera samtycke").
+
+    function getConsent() {
+      try { return localStorage.getItem('nordblad_consent'); } catch(e) { return null; }
+    }
+    function setConsent(level) {
+      try { localStorage.setItem('nordblad_consent', level); } catch(e) {}
+    }
+    function hasFullConsent() { return getConsent() === 'all'; }
+
+    function showConsentBanner() {
+      const b = document.getElementById('consentBanner');
+      b.classList.add('show');
+      // double rAF so the slide-up transition kicks in
+      requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('visible')));
+    }
+    function hideConsentBanner() {
+      const b = document.getElementById('consentBanner');
+      b.classList.remove('visible');
+      setTimeout(() => b.classList.remove('show'), 400);
+    }
+
+    document.getElementById('consentAccept').addEventListener('click', () => {
+      setConsent('all');
+      hideConsentBanner();
+    });
+    document.getElementById('consentDecline').addEventListener('click', () => {
+      setConsent('necessary');
+      hideConsentBanner();
+      showToast(t('consent.declineToast'));
+      // If a user already had an account, we don't delete it retroactively
+      // (that would be hostile) — we just won't save NEW account data.
+      // To fully delete, they use the "Delete all my data" button on the policy page.
+    });
+    document.getElementById('consentLearnMore').addEventListener('click', (e) => {
+      e.preventDefault();
+      showPrivacyView();
+    });
+
+    // ----- Privacy view content (rendered per language) -----
+    function renderPrivacyContent() {
+      const isSv = currentLang === 'sv';
+      const el = document.getElementById('privacyContent');
+
+      const content = isSv ? `
+        <h2><span class="section-num">1</span>Vem är vi?</h2>
+        <p>Nordblad är en liten bokhandel i Sverige som drivs av två vänner. Vi älskar böcker och vi älskar din integritet lika mycket.</p>
+
+        <h2><span class="section-num">2</span>Vilken data sparar vi?</h2>
+        <p>Nordblad är just nu en demo-webbplats. <strong>All data du anger sparas endast lokalt i din egen webbläsare</strong> — den lämnar aldrig din enhet. Vi har ingen server, ingen databas och ingen åtkomst till din information.</p>
+
+        <table class="data-table">
+          <tr><th>Vad</th><th>Var det sparas</th><th>Varför</th></tr>
+          <tr><td>Varukorg</td><td><code>nordblad_cart</code></td><td>Så att din varukorg finns kvar när du laddar om sidan</td></tr>
+          <tr><td>Språkval (SV/EN)</td><td>Webbläsarinställning</td><td>Visa sidan på rätt språk</td></tr>
+          <tr><td>Kontouppgifter (om du skapar konto)</td><td><code>nordblad_users</code></td><td>Inloggning, sparad adress, orderhistorik</td></tr>
+          <tr><td>Senast inloggad användare</td><td><code>nordblad_current_user</code></td><td>Håller dig inloggad mellan besök</td></tr>
+          <tr><td>Cache för bokomslag</td><td><code>nordblad_cover_*</code></td><td>Slipper ladda samma omslag flera gånger</td></tr>
+          <tr><td>Samtyckesval</td><td><code>nordblad_consent</code></td><td>Kommer ihåg ditt val så bannern inte dyker upp igen</td></tr>
+        </table>
+
+        <div class="privacy-callout">
+          <strong>Viktigt:</strong> Eftersom det inte finns någon server fungerar ditt konto bara på den specifika enhet och webbläsare där du skapade det. Loggar du in på en annan dator kommer ditt konto inte att finnas där.
+        </div>
+
+        <h2><span class="section-num">3</span>Tredje parter</h2>
+        <p>Vi använder två gratis tjänster för att hämta bokomslag:</p>
+        <ul>
+          <li><strong>Open Library</strong> (openlibrary.org) — ett ideellt projekt från Internet Archive.</li>
+          <li><strong>Google Books</strong> — som backup när Open Library inte hittar omslaget.</li>
+          <li><strong>Apple Books / iTunes Search</strong> — ytterligare en backup.</li>
+        </ul>
+        <p>När din webbläsare hämtar ett omslag från dessa tjänster ser de din IP-adress och vilken bok du tittade på, precis som vid all webbanvändning. Vi har ingen kontroll över deras integritetspolicyer.</p>
+
+        <h2><span class="section-num">4</span>Vi använder INTE</h2>
+        <ul>
+          <li>Google Analytics eller någon annan spårning</li>
+          <li>Marknadsföringscookies</li>
+          <li>Sociala medie-pixlar (Facebook, TikTok osv.)</li>
+          <li>Annonsnätverk</li>
+        </ul>
+
+        <h2><span class="section-num">5</span>Hur länge sparas data?</h2>
+        <p>Tills du själv tar bort det. Tre sätt att rensa allt:</p>
+        <ul>
+          <li>Klicka på "Radera all min data" nedan</li>
+          <li>Rensa webbplatsdata för nordblad i din webbläsares inställningar</li>
+          <li>Använd inkognito-/privatläge så sparas ingenting alls</li>
+        </ul>
+
+        <h2><span class="section-num">6</span>Dina rättigheter enligt GDPR</h2>
+        <p>Eftersom vi inte har någon server kan du när som helst:</p>
+        <ul>
+          <li><strong>Se</strong> din data — öppna utvecklarverktygen i din webbläsare → Application → Local Storage</li>
+          <li><strong>Ändra</strong> din data — uppdatera din profil på "Mitt konto"</li>
+          <li><strong>Radera</strong> all data — knappen nedan</li>
+          <li><strong>Exportera</strong> din data — kontakta oss</li>
+        </ul>
+
+        <h2><span class="section-num">7</span>Barn under 13</h2>
+        <p>Nordblad är skapat av minderåriga och vi vet att många av våra läsare är unga. Om du är under 13 år bör du fråga en förälder eller vårdnadshavare innan du skapar ett konto. Vi samlar inte medvetet in mer information än vad som behövs för att leverera dina böcker.</p>
+
+        <h2><span class="section-num">8</span>Frågor?</h2>
+        <p>Mejla oss på <strong>hej@nordblad.dev</strong> så svarar vi så snart vi kan.</p>
+      ` : `
+        <h2><span class="section-num">1</span>Who we are</h2>
+        <p>Nordblad is a small bookshop in Sweden run by two friends. We love books, and we love your privacy just as much.</p>
+
+        <h2><span class="section-num">2</span>What data we store</h2>
+        <p>Nordblad is currently a demo website. <strong>Everything you enter is stored only locally in your own browser</strong> — it never leaves your device. We have no server, no database, and no access to your information.</p>
+
+        <table class="data-table">
+          <tr><th>What</th><th>Where it's stored</th><th>Why</th></tr>
+          <tr><td>Shopping cart</td><td><code>nordblad_cart</code></td><td>So your cart survives a page reload</td></tr>
+          <tr><td>Language choice (SV/EN)</td><td>Browser setting</td><td>Show the site in the right language</td></tr>
+          <tr><td>Account details (if you sign up)</td><td><code>nordblad_users</code></td><td>Login, saved address, order history</td></tr>
+          <tr><td>Currently logged-in user</td><td><code>nordblad_current_user</code></td><td>Keeps you signed in between visits</td></tr>
+          <tr><td>Book cover cache</td><td><code>nordblad_cover_*</code></td><td>Avoids re-loading the same covers</td></tr>
+          <tr><td>Consent choice</td><td><code>nordblad_consent</code></td><td>Remembers your choice so the banner doesn't reappear</td></tr>
+        </table>
+
+        <div class="privacy-callout">
+          <strong>Important:</strong> Because there's no server, your account only works on the specific device and browser you created it on. Signing in on a different computer won't find your account.
+        </div>
+
+        <h2><span class="section-num">3</span>Third parties</h2>
+        <p>We use two free services to fetch book covers:</p>
+        <ul>
+          <li><strong>Open Library</strong> (openlibrary.org) — a nonprofit project from the Internet Archive.</li>
+          <li><strong>Google Books</strong> — as a backup when Open Library doesn't have the cover.</li>
+          <li><strong>Apple Books / iTunes Search</strong> — as a further backup.</li>
+        </ul>
+        <p>When your browser fetches a cover from these services, they see your IP address and which book you looked at — like with any normal web request. We have no control over their privacy policies.</p>
+
+        <h2><span class="section-num">4</span>What we do NOT use</h2>
+        <ul>
+          <li>Google Analytics or any other tracking</li>
+          <li>Marketing cookies</li>
+          <li>Social media pixels (Facebook, TikTok, etc.)</li>
+          <li>Ad networks</li>
+        </ul>
+
+        <h2><span class="section-num">5</span>How long is data kept?</h2>
+        <p>Until you delete it yourself. Three ways to clear everything:</p>
+        <ul>
+          <li>Click "Delete all my data" below</li>
+          <li>Clear site data for nordblad in your browser settings</li>
+          <li>Use incognito / private mode and nothing will be saved at all</li>
+        </ul>
+
+        <h2><span class="section-num">6</span>Your rights under GDPR</h2>
+        <p>Because we have no server, you can at any time:</p>
+        <ul>
+          <li><strong>See</strong> your data — open your browser's developer tools → Application → Local Storage</li>
+          <li><strong>Change</strong> your data — update your profile on "My account"</li>
+          <li><strong>Delete</strong> all data — the button below</li>
+          <li><strong>Export</strong> your data — contact us</li>
+        </ul>
+
+        <h2><span class="section-num">7</span>Children under 13</h2>
+        <p>Nordblad is built by minors and we know many of our readers are young. If you're under 13, please ask a parent or guardian before creating an account. We don't knowingly collect more information than is needed to deliver your books.</p>
+
+        <h2><span class="section-num">8</span>Questions?</h2>
+        <p>Email us at <strong>hello@nordblad.dev</strong> and we'll reply as soon as we can.</p>
+      `;
+
+      el.innerHTML = content;
+    }
+
+    // ----- Show / hide the privacy view -----
+    function showPrivacyView() {
+      document.body.classList.remove('view-checkout');
+      document.body.classList.remove('view-confirmation');
+      document.body.classList.remove('view-account');
+      document.body.classList.remove('view-top10');
+      document.body.classList.add('view-privacy');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderPrivacyContent();
+    }
+
+    document.getElementById('footerPrivacy').addEventListener('click', (e) => {
+      e.preventDefault();
+      showPrivacyView();
+    });
+    document.getElementById('backFromPrivacy').addEventListener('click', showCatalog);
+
+    // ----- "Manage consent" in the footer re-shows the banner -----
+    document.getElementById('footerReconsent').addEventListener('click', (e) => {
+      e.preventDefault();
+      showConsentBanner();
+    });
+    document.getElementById('privacyShowBanner').addEventListener('click', showConsentBanner);
+
+    // ----- "Delete all my data" -----
+    document.getElementById('privacyClearData').addEventListener('click', () => {
+      if (!confirm(t('privacy.confirmClear'))) return;
+      try {
+        // Remove only Nordblad's keys, not unrelated localStorage from other sites
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('nordblad_')) keys.push(k);
+        }
+        keys.forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      showToast(t('privacy.clearedToast'));
+      setTimeout(() => location.reload(), 1500);
+    });
+
+    // ----- Re-render the privacy view if user switches language while on it -----
+    // (Hook into the existing setLanguage; we set up a tiny observer.)
+    const _origSetLang = setLanguage;
+    setLanguage = function(lang) {
+      _origSetLang(lang);
+      if (document.body.classList.contains('view-privacy')) renderPrivacyContent();
+    };
+
+    // ----- Show banner on first visit -----
+    if (getConsent() === null) {
+      // Slight delay so the banner doesn't slam onto the page before the
+      // catalog has rendered.
+      setTimeout(showConsentBanner, 600);
+    }
+
+    // ===== INITIAL RENDER =====
+    loadCartFromStorage();
+    updateCartBadge();
+    renderCategoryPills();
+    renderBooks();
+    renderCart();
+    renderAccountUI();
+  </script>
+
+</body>
+</html>
